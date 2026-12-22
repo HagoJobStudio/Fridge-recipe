@@ -379,6 +379,7 @@ button:focus-visible, input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
   min-height: 52px;
   padding: 6px 0;
@@ -417,6 +418,35 @@ button:focus-visible, input:focus-visible {
   align-items: center;
   justify-content: center;
 }
+.cart-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.coupang-link {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--ok-bg);
+  color: var(--ok);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.coupang-link:active { transform: scale(.97); }
+.coupang-link:focus-visible, .pick-item:focus-visible, .mini-coupang-link:focus-visible {
+  outline: 2px solid var(--quiet);
+  outline-offset: 2px;
+}
+.cart-product { font-size: 12px; font-weight: 600; color: var(--ok); margin-top: 2px; }
 
 .disclosure {
   font-size: 12px;
@@ -424,6 +454,33 @@ button:focus-visible, input:focus-visible {
   line-height: 1.45;
   padding: 4px 2px 0;
 }
+
+.pick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (min-width: 560px) {
+  .pick-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.pick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-height: 58px;
+  padding: 11px 14px;
+  border-radius: var(--r-part);
+  border: 1px solid var(--line-soft);
+  background: var(--fill);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.pick-item:active { transform: scale(.97); }
+.pick-name { font-size: 14px; font-weight: 700; line-height: 1.3; }
+.pick-meta { font-size: 12px; color: var(--quiet); line-height: 1.3; }
+.pick-cta { color: var(--ok); font-weight: 600; }
 
 .site-foot {
   text-align: center;
@@ -618,15 +675,21 @@ button:focus-visible, input:focus-visible {
   </div>
 
   <div class="panel" id="panelCart" hidden>
-    <section class="card">
+    <section class="card" style="margin-bottom:14px">
       <div class="card-head">
         <h2 class="card-title">부족한 재료 장보기</h2>
         <button class="card-cap" id="clearCartDoneBtn" style="min-height:44px;padding:0 6px;">완료 비우기</button>
       </div>
       <div id="cartList"></div>
-      <div class="disclosure" id="cartDisclosure" hidden>
-        이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+      <div class="disclosure" id="cartDisclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+    </section>
+
+    <section class="card" aria-labelledby="coupangPickTitle">
+      <div class="card-head">
+        <h2 class="card-title" id="coupangPickTitle">쿠팡 파트너스 추천 쟁여템</h2>
+        <span class="card-cap">냉장고 단골 재료</span>
       </div>
+      <div class="pick-grid" id="coupangPicks"></div>
     </section>
   </div>
 
@@ -729,6 +792,15 @@ const RECIPES = [
   { id: "beansprout-soup", name: "콩나물국", time: 15, level: "초간단", desc: "속 편하고 시원하게 끓여내는 깔끔한 아침 국물.", ings: ["beansprout", "green_onion", "garlic", "rice"], steps: ["깨끗이 씻은 콩나물에 물을 붓고 다진마늘을 넣어 끓인다.", "끓어오르면 중불로 5분간 더 끓여 비린내를 날린다.", "국간장이나 소금으로 간하고 대파를 넣어 밥과 곁들인다."] },
   { id: "cheese-kimchi-egg", name: "치즈 김치 계란밥", time: 10, level: "초간단", desc: "남은 김치와 밥, 치즈만 있으면 프라이팬 하나로 완성.", ings: ["kimchi", "rice", "cheese", "butter", "egg"], steps: ["팬에 버터를 녹이고 김치와 밥을 볶는다.", "한쪽으로 밀고 계란을 익힌 뒤 치즈를 올려 뚜껑을 덮는다.", "치즈가 녹으면 따뜻할 때 바로 퍼 담는다."] }
 ];
+
+const COUPANG_LINKS = {
+  tuna:   { label: "참치캔",  product: "참치캔",             url: "https://link.coupang.com/a/jG0GIltlPp" },
+  spam:   { label: "스팸",    product: "스팸",               url: "https://link.coupang.com/a/jG0Q9DoD7c" },
+  noodle: { label: "라면·면", product: "신라면",             url: "https://link.coupang.com/a/jG0U0vafkW" },
+  mayo:   { label: "마요네즈", product: "골드마요네즈 300g",  url: "https://link.coupang.com/a/jG0XXNDD5w" },
+  butter: { label: "버터",    product: "가염버터",           url: "https://link.coupang.com/a/jG02s422PQ" },
+  cheese: { label: "치즈",    product: "체다치즈",           url: "https://link.coupang.com/a/jG045oRiI8" }
+};
 
 const KEY_PREFIX_ING = "ing:";
 const KEY_PREFIX_CART = "cart:";
@@ -920,22 +992,41 @@ function renderRecipes(computed) {
   });
 }
 
+function renderPicks() {
+  const grid = document.getElementById("coupangPicks");
+  if (!grid) return;
+  grid.innerHTML = "";
+  Object.entries(COUPANG_LINKS).forEach(([, info]) => {
+    const a = document.createElement("a");
+    a.className = "pick-item";
+    a.href = info.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer sponsored";
+    a.innerHTML = `
+      <span class="pick-name">${info.product}</span>
+      <span class="pick-meta">${info.label} · <span class="pick-cta">쿠팡에서 보기</span></span>
+    `;
+    grid.appendChild(a);
+  });
+}
+
 function renderCart() {
   const wrap = document.getElementById("cartList");
   const disc = document.getElementById("cartDisclosure");
   const items = getCartItems();
   wrap.innerHTML = "";
+  disc.hidden = false;
+  renderPicks();
 
   if (!items.length) {
-    disc.hidden = true;
     wrap.innerHTML = `<div class="empty">아직 담긴 재료가 없어요.<br>메뉴 추천에서 부족한 재료가 있는 메뉴를 눌러 담아 보세요.</div>`;
     return;
   }
 
-  disc.hidden = false;
   items.forEach(item => {
     const row = document.createElement("div");
     row.className = "cart-row";
+    const linkInfo = COUPANG_LINKS[item.id];
 
     const left = document.createElement("button");
     left.className = "cart-left";
@@ -945,10 +1036,23 @@ function renderCart() {
       </span>
       <div>
         <div class="cart-name ${item.done ? "done" : ""}">${item.label}</div>
+        ${linkInfo ? `<div class="cart-product">${linkInfo.product}</div>` : ""}
         <div class="cart-note">체크하면 구매 완료로 표시돼요</div>
       </div>
     `;
     left.addEventListener("click", () => { toggleCartDone(item.id); renderAll(); });
+
+    const actions = document.createElement("div");
+    actions.className = "cart-actions";
+    if (linkInfo) {
+      const a = document.createElement("a");
+      a.className = "coupang-link";
+      a.href = linkInfo.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer sponsored";
+      a.textContent = "쿠팡에서 보기";
+      actions.appendChild(a);
+    }
 
     const del = document.createElement("button");
     del.className = "del-btn";
@@ -956,8 +1060,9 @@ function renderCart() {
     del.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>`;
     del.addEventListener("click", () => { removeFromCart(item.id); renderAll(); });
 
+    actions.appendChild(del);
     row.appendChild(left);
-    row.appendChild(del);
+    row.appendChild(actions);
     wrap.appendChild(row);
   });
 }
@@ -977,9 +1082,12 @@ function openSheet(recipeId) {
   r.missing.forEach(id => {
     const label = ingMap.get(id)?.label || id;
     const inCart = isInCart(id);
+    const linkInfo = COUPANG_LINKS[id];
     const card = document.createElement("div");
     card.className = "missing-card";
-    card.innerHTML = `<div class="missing-info"><div class="missing-name">${label}</div><div class="missing-meta">${inCart ? "장보기에 담겨 있어요" : "없으면 장보기에 담아 두세요"}</div></div>`;
+    card.innerHTML = `<div class="missing-info"><div class="missing-name">${label}</div><div class="missing-meta">${inCart ? "장보기에 담겨 있어요" : "없으면 장보기에 담아 두세요"}${linkInfo ? ` · <span style="color:var(--ok);font-weight:600;">${linkInfo.product}</span>` : ""}</div></div>`;
+    const actions = document.createElement("div");
+    actions.style.cssText = "display:flex;flex-direction:column;align-items:stretch;gap:4px;flex-shrink:0;";
     const action = document.createElement("button");
     action.className = inCart ? "btn-soft" : "btn-primary";
     action.textContent = inCart ? "담김" : "장보기 담기";
@@ -989,7 +1097,18 @@ function openSheet(recipeId) {
       renderAll();
       openSheet(recipeId);
     });
-    card.appendChild(action);
+    actions.appendChild(action);
+    if (linkInfo) {
+      const a = document.createElement("a");
+      a.className = "mini-coupang-link";
+      a.href = linkInfo.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer sponsored";
+      a.textContent = "쿠팡에서 보기";
+      a.style.cssText = "font-size:12px;font-weight:600;color:var(--ok);text-align:center;text-decoration:none;padding:4px 6px;white-space:nowrap;";
+      actions.appendChild(a);
+    }
+    card.appendChild(actions);
     missList.appendChild(card);
   });
 
