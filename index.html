@@ -1037,6 +1037,189 @@ button:focus-visible, input:focus-visible {
 .share-url-row { display: flex; gap: 6px; }
 .share-url-row .field { font-size: 12px; min-height: 40px; padding: 0 10px; }
 .share-url-row .btn-soft { min-height: 40px; }
+
+/* 재료 1개만 더 있으면 +N개 메뉴 추천 */
+.rec-section {
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-card);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.rec-section[hidden] { display: none; }
+.rec-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.rec-title { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.rec-sub { margin-top: 3px; font-size: 12.5px; color: var(--quiet); line-height: 1.4; }
+.rec-toggle {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--quiet);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.rec-body { display: flex; flex-direction: column; gap: 8px; }
+.rec-body[hidden] { display: none; }
+.rec-body .disclosure { padding: 0 2px; }
+.rec-list { display: flex; flex-direction: column; gap: 8px; }
+.rec-card {
+  background: var(--fill);
+  border-radius: var(--r-part);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.rec-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rec-name {
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.rec-plus {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: var(--ok-bg);
+  color: var(--ok);
+  white-space: nowrap;
+}
+.rec-flow { font-size: 12px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+.rec-main { font-size: 13.5px; font-weight: 600; line-height: 1.4; color: var(--text); }
+.rec-names { font-size: 12.5px; color: var(--quiet); line-height: 1.4; }
+.rec-total { font-size: 11.5px; color: var(--faint); line-height: 1.4; }
+.rec-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+.rec-add-btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.rec-add-btn.in-cart { background: var(--ok-bg); color: var(--ok); }
+.rec-coupang {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-soft);
+  background: var(--card);
+  color: var(--quiet);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.rec-coupang:focus-visible, .rec-add-btn:focus-visible, .rec-toggle:focus-visible, .backup-summary:focus-visible {
+  outline: 2px solid var(--quiet);
+  outline-offset: 2px;
+}
+
+/* 토스트 안내 */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 24px);
+  transform: translate(-50%, 12px);
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: var(--hero-ink);
+  color: var(--hero-bg);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: var(--shadow-sheet);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease-out, transform 160ms ease-out;
+  z-index: 60;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* 데이터 백업·복원 */
+.backup-box {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-part);
+  padding: 0 12px;
+  background: var(--fill);
+}
+.backup-summary {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+}
+.backup-summary::-webkit-details-marker { display: none; }
+.backup-summary::after { content: "▾"; color: var(--quiet); font-size: 12px; }
+.backup-box[open] .backup-summary::after { content: "▴"; }
+.backup-body { display: flex; flex-direction: column; gap: 8px; padding: 0 0 12px; }
+.backup-desc { margin: 0; font-size: 12px; color: var(--quiet); line-height: 1.45; }
+.backup-area {
+  width: 100%;
+  min-height: 68px;
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+  background: var(--card);
+  color: var(--text);
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  resize: vertical;
+  word-break: break-all;
+}
+.backup-area[hidden] { display: none; }
+.backup-area::placeholder { color: var(--faint); }
+.backup-btn { width: 100%; }
+.backup-msg { font-size: 12.5px; font-weight: 600; line-height: 1.4; color: var(--quiet); }
+.backup-msg:empty { display: none; }
+.backup-msg.ok { color: var(--ok); }
+.backup-msg.warn { color: var(--warn); }
+.backup-msg.err { color: var(--bad); }
+.backup-label { font-size: 12.5px; font-weight: 700; color: var(--quiet); margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -1139,6 +1322,20 @@ button:focus-visible, input:focus-visible {
         </button>
       </div>
       <div id="ingredientGroups" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </section>
+
+    <section class="rec-section" id="ingredientRec" aria-labelledby="ingredientRecTitle" hidden>
+      <div class="rec-head">
+        <div>
+          <h2 class="rec-title" id="ingredientRecTitle">재료 1개만 더 있으면</h2>
+          <div class="rec-sub" id="ingredientRecSub"></div>
+        </div>
+        <button type="button" class="rec-toggle" id="ingredientRecToggle" aria-expanded="true" aria-controls="ingredientRecBody">접기</button>
+      </div>
+      <div class="rec-body" id="ingredientRecBody">
+        <div class="disclosure" id="ingredientRecDisclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+        <div class="rec-list" id="ingredientRecList"></div>
+      </div>
     </section>
 
     <button type="button" class="roulette-btn" id="rouletteBtn">
@@ -1302,6 +1499,18 @@ button:focus-visible, input:focus-visible {
     </div>
     <div class="settings-warn" id="settingsWarn" aria-live="polite"></div>
     <p class="settings-hint">기준을 바꿔도 이미 기록된 식사 금액은 그대로 유지되고, 새로 기록하는 끼니부터 새 기준이 적용돼요. 모든 금액은 추정치예요.</p>
+    <details class="backup-box" id="backupDetails">
+      <summary class="backup-summary">데이터 백업·복원</summary>
+      <div class="backup-body">
+        <p class="backup-desc">재료 선택, 장보기 목록, 절약 기록과 절약 기준 설정을 JSON으로 백업해요. 기기를 바꾸거나 기록이 지워질 때 붙여넣어 복원하세요.</p>
+        <button type="button" class="btn-soft backup-btn" id="backupCopyBtn">기록 백업 복사</button>
+        <textarea class="backup-area" id="backupCopyArea" readonly rows="3" hidden aria-label="백업 JSON"></textarea>
+        <div class="backup-label">백업 붙여넣어 복원</div>
+        <textarea class="backup-area" id="backupInputArea" rows="3" placeholder="여기에 백업 JSON을 붙여넣으세요" aria-label="복원할 백업 JSON"></textarea>
+        <button type="button" class="btn-soft backup-btn" id="backupRestoreBtn">백업 붙여넣어 복원</button>
+        <div class="backup-msg" id="backupMsg" aria-live="polite"></div>
+      </div>
+    </details>
     <div class="settings-actions">
       <button type="button" class="btn-soft" id="settingsCancelBtn">취소</button>
       <button type="button" class="btn-primary" id="settingsSaveBtn">저장</button>
@@ -1337,6 +1546,8 @@ button:focus-visible, input:focus-visible {
     </div>
   </div>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const DEFAULT_CATEGORIES = [
@@ -1381,6 +1592,37 @@ const DEFAULT_CATEGORIES = [
     ]
   }
 ];
+
+// 직접 입력 재료 → 표준 재료 ID 동의어 사전.
+// 키는 DEFAULT_CATEGORIES의 실제 재료 ID를 따른다. (예: 대파 = green_onion, 참기름 = sesame)
+// 부분 일치가 아니라 입력한 글자 전체가 이름/동의어와 정확히 같을 때만 연결한다. (양파 ↔ 파 혼동 방지)
+const INGREDIENT_SYNONYMS = {
+  onion: ["양파", "적양파", "자색양파", "양파채"],
+  green_onion: ["파", "대파", "쪽파", "실파", "흙대파", "청대파"],
+  garlic: ["마늘", "다진마늘", "깐마늘", "통마늘", "마늘채"],
+  kimchi: ["김치", "배추김치", "묵은지", "신김치", "익은김치", "썰은김치", "썬김치"],
+  potato: ["감자", "햇감자", "알감자", "찐감자", "감자채"],
+  carrot: ["당근", "흙당근", "햇당근", "당근채"],
+  zucchini: ["애호박", "호박", "쥬키니호박"],
+  beansprout: ["콩나물", "햇콩나물"],
+  mushroom: ["버섯", "팽이버섯", "새송이버섯", "느타리버섯", "표고버섯", "양송이버섯", "팽이", "새송이", "느타리", "표고", "양송이"],
+  egg: ["달걀", "계란", "계란후라이", "달걀후라이", "유정란", "계란프라이", "달걀프라이", "반숙란", "완숙란", "구운계란", "구운달걀", "후라이", "계란한판", "달걀한판"],
+  tofu: ["두부", "찌개두부", "부침두부", "부침용두부"],
+  rice: ["밥", "햇반", "찬밥", "공기밥", "흰쌀밥", "쌀밥", "흰밥", "즉석밥", "간편밥", "오뚜기밥", "맛있는오뚜기밥"],
+  tuna: ["참치", "참치캔", "동원참치", "살코기참치", "야채참치", "고추참치"],
+  spam: ["스팸", "런천미트", "리챔", "스팸캔", "햄캔"],
+  pork: ["돼지", "돼지고기", "삼겹살", "앞다리살", "앞다리", "목살", "돼지목살", "뒷다리살", "제육용", "찌개용돼지고기"],
+  fishcake: ["어묵", "오뎅", "부산어묵", "사각어묵"],
+  soft_tofu: ["순두부", "국산순두부", "참순두부"],
+  noodle: ["라면", "신라면", "라면사리", "면", "면사리", "국수", "소면", "중면", "진라면", "삼양라면", "불닭볶음면", "짜장라면"],
+  soy: ["간장", "진간장", "국간장", "양조간장", "조선간장", "한식간장"],
+  sesame: ["참기름", "참깨", "볶은참깨", "통깨", "깨소금"],
+  doenjang: ["된장", "재래식된장", "토장", "집된장"],
+  gochujang: ["고추장", "태양초고추장", "찰고추장", "초고추장"],
+  mayo: ["마요", "마요네즈", "마요네스", "골드마요네즈", "오뚜기마요"],
+  butter: ["버터", "가염버터", "무염버터", "서울우유버터"],
+  cheese: ["치즈", "체다치즈", "체다", "슬라이스치즈", "모짜렐라", "모짜렐라치즈", "피자치즈"]
+};
 
 const RECIPES = [
   { id: "kimchi-fried-rice", name: "김치볶음밥", time: 10, level: "초간단", desc: "파기름에 신김치와 밥을 볶고 반숙 계란후라이를 올리면 끝.", ings: ["kimchi", "rice", "egg", "green_onion", "sesame"], steps: ["대파를 송송 썰어 식용유에 약불로 파기름을 낸다.", "잘게 썬 김치를 넣고 3분간 볶은 뒤 밥을 넣어 섞는다.", "불을 끄기 전 참기름을 두르고 반숙 계란후라이를 올린다."] },
@@ -1817,6 +2059,119 @@ function computeRecipes() {
     r.ings.forEach(id => (hasIngredient(id) ? have : missing).push(id));
     return { ...r, have, missing };
   }).sort((a, b) => a.missing.length - b.missing.length || a.time - b.time);
+}
+
+/* ── 재료 1개만 더 있으면 +N개 메뉴 추천 ─────────── */
+const RECOMMENDATION_LIMIT = 3;
+let recCollapsed = false;
+
+// 아직 없는 표준 재료를 하나 가상으로 더했을 때 ‘지금 바로 가능’으로 바뀌는 메뉴(unlockCount / unlockNames)를 계산한다.
+// totalMissingCount는 부족한 다른 메뉴들에 그 재료가 등장하는 횟수로, 추가 메뉴 수와 구분해 집계한다.
+function computeIngredientRecommendations(computed) {
+  const ingMap = getAllIngredientsMap();
+  const readyNow = computed.filter(r => r.missing.length === 0).length;
+  const candidates = [];
+  ingMap.forEach((item, id) => {
+    if (item.custom || hasIngredient(id)) return;
+    let unlockCount = 0;
+    const unlockNames = [];
+    let totalMissingCount = 0;
+    computed.forEach(r => {
+      if (r.missing.length === 0 || !r.missing.includes(id)) return;
+      totalMissingCount += 1;
+      if (r.missing.length === 1) {
+        unlockCount += 1;
+        unlockNames.push(r.name);
+      }
+    });
+    if (unlockCount > 0) {
+      candidates.push({ id, label: item.label, unlockCount, unlockNames, totalMissingCount, readyAfter: readyNow + unlockCount });
+    }
+  });
+  candidates.sort((a, b) => b.unlockCount - a.unlockCount || b.totalMissingCount - a.totalMissingCount || a.label.localeCompare(b.label, "ko"));
+  return { readyNow, candidates, top: candidates.slice(0, RECOMMENDATION_LIMIT) };
+}
+
+function renderIngredientRecommendations(computed) {
+  const section = document.getElementById("ingredientRec");
+  const sub = document.getElementById("ingredientRecSub");
+  const body = document.getElementById("ingredientRecBody");
+  const list = document.getElementById("ingredientRecList");
+  const toggle = document.getElementById("ingredientRecToggle");
+  if (!section || !list) return;
+  const rec = computeIngredientRecommendations(computed);
+  body.hidden = recCollapsed;
+  toggle.setAttribute("aria-expanded", recCollapsed ? "false" : "true");
+  toggle.textContent = recCollapsed ? "펼치기" : "접기";
+  section.hidden = rec.top.length === 0;
+  if (!rec.top.length) { list.innerHTML = ""; sub.textContent = ""; return; }
+  sub.textContent = `지금 바로 되는 메뉴 ${rec.readyNow}개 · 하나만 더하면 바로 되는 메뉴 TOP ${rec.top.length}`;
+  list.innerHTML = "";
+
+  rec.top.forEach(c => {
+    const card = document.createElement("div");
+    card.className = "rec-card";
+    card.dataset.ingredientId = c.id;
+
+    const top = document.createElement("div");
+    top.className = "rec-top";
+    const name = document.createElement("div");
+    name.className = "rec-name";
+    name.append(document.createTextNode(c.label));
+    const plus = document.createElement("span");
+    plus.className = "rec-plus";
+    plus.textContent = `+${c.unlockCount}개`;
+    name.appendChild(plus);
+    const flow = document.createElement("span");
+    flow.className = "rec-flow";
+    flow.textContent = `지금 ${rec.readyNow}개 → ${c.readyAfter}개`;
+    top.append(name, flow);
+
+    const main = document.createElement("div");
+    main.className = "rec-main";
+    main.textContent = `${c.label} 하나만 더 있으면 바로 가능한 메뉴가 +${c.unlockCount}개 늘어요!`;
+
+    const names = document.createElement("div");
+    names.className = "rec-names";
+    names.textContent = `추가 메뉴: ${c.unlockNames.join(", ")}`;
+
+    const total = document.createElement("div");
+    total.className = "rec-total";
+    total.textContent = `지금 부족한 메뉴 ${c.totalMissingCount}개에 등장해요`;
+
+    const actions = document.createElement("div");
+    actions.className = "rec-actions";
+    const inCart = isInCart(c.id);
+    const addBtn = document.createElement("button");
+    addBtn.type = "button";
+    addBtn.className = "rec-add-btn" + (inCart ? " in-cart" : "");
+    addBtn.dataset.addIngredient = c.id;
+    addBtn.setAttribute("aria-pressed", inCart ? "true" : "false");
+    addBtn.textContent = inCart ? "장보기에 담김 ✓" : "장보기에 담기";
+    addBtn.addEventListener("click", () => {
+      if (isInCart(c.id)) removeFromCart(c.id);
+      else addToCart(c.id);
+      renderAll();
+    });
+    actions.appendChild(addBtn);
+
+    const products = getProducts(c.id);
+    if (products.length) {
+      const product = products[0];
+      const link = document.createElement("a");
+      link.className = "rec-coupang";
+      link.dataset.coupangIngredient = c.id;
+      link.href = product.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer sponsored";
+      link.textContent = "쿠팡에서 보기";
+      link.addEventListener("click", () => trackCoupangClick("ingredient_recommendation", product, c.id));
+      actions.appendChild(link);
+    }
+
+    card.append(top, main, names, total, actions);
+    list.appendChild(card);
+  });
 }
 
 function renderSummary(computed) {
@@ -2304,6 +2659,7 @@ function renderAll() {
   renderSummary(computed);
   renderSavings();
   renderIngredients();
+  renderIngredientRecommendations(computed);
   renderRecipes(computed);
   renderCart();
   document.querySelectorAll("[data-filter]").forEach(btn => {
@@ -2320,18 +2676,75 @@ document.querySelectorAll("[data-filter]").forEach(btn => {
   });
 });
 
+function normalizeIngredientText(text) {
+  return String(text || "").trim().toLowerCase().replace(/\s+/g, "");
+}
+
+// 직접 입력한 재료가 표준 재료의 이름이나 동의어와 정확히 같을 때만 표준 ID로 연결한다.
+// (양파/파처럼 비슷하지만 다른 재료를 부분 일치로 잘못 연결하지 않도록 전체 일치만 본다.)
+function matchStandardIngredientId(label) {
+  const norm = normalizeIngredientText(label);
+  if (!norm) return null;
+  for (const cat of DEFAULT_CATEGORIES) {
+    for (const item of cat.items) {
+      if (normalizeIngredientText(item.label) === norm) return item.id;
+    }
+  }
+  for (const [id, words] of Object.entries(INGREDIENT_SYNONYMS)) {
+    if (words.some(w => normalizeIngredientText(w) === norm)) return id;
+  }
+  return null;
+}
+
+// 받침에 맞는 조사를 붙인다. (예: 달걀+은, 계란+으로, 계란+과, 대파+는)
+function koreanParticle(word, withBatchim, withoutBatchim, rieulIsWithout) {
+  const text = String(word || "");
+  const ch = text.charCodeAt(text.length - 1);
+  if (!(ch >= 0xAC00 && ch <= 0xD7A3)) return withoutBatchim;
+  const finalCode = (ch - 0xAC00) % 28;
+  if (finalCode === 0) return withoutBatchim;
+  if (rieulIsWithout && finalCode === 8) return withoutBatchim;
+  return withBatchim;
+}
+
+let toastTimer = null;
+function showToast(message, duration = 2800) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), duration);
+}
+
 document.getElementById("addIngBtn").addEventListener("click", () => {
   const input = document.getElementById("customIngInput");
   const label = input.value.trim();
   if (!label) return;
-  const customs = readCustomList();
-  const exists = [...getAllIngredientsMap().values()].find(x => x.label === label);
-  if (exists) setIngredient(exists.id, true);
-  else {
-    const id = "c_" + label.replace(/\s+/g, "_").toLowerCase();
-    customs.push({ id, label });
-    localStorage.setItem(KEY_CUSTOM_LIST, JSON.stringify(customs));
-    setIngredient(id, true);
+  const ingMap = getAllIngredientsMap();
+  const exists = [...ingMap.values()].find(x => x.label === label);
+  if (exists) {
+    setIngredient(exists.id, true);
+  } else {
+    const standardId = matchStandardIngredientId(label);
+    if (standardId) {
+      const stdLabel = ingMap.get(standardId)?.label || standardId;
+      const wasSelected = hasIngredient(standardId);
+      setIngredient(standardId, true);
+      const quoted = `‘${label}’`;
+      const stdQuoted = `‘${stdLabel}’`;
+      if (wasSelected) {
+        showToast(`${quoted}${koreanParticle(label, "은", "는")} 기본 재료 ${stdQuoted}${koreanParticle(stdLabel, "과", "와")} 같은 재료예요. 이미 선택되어 있어요!`);
+      } else {
+        showToast(`${quoted}${koreanParticle(label, "은", "는")} 기본 재료 ${stdQuoted}${koreanParticle(stdLabel, "으로", "로", true)} 연결해 선택했어요!`);
+      }
+    } else {
+      const customs = readCustomList();
+      const id = "c_" + label.replace(/\s+/g, "_").toLowerCase();
+      if (!customs.some(x => x.id === id)) customs.push({ id, label });
+      localStorage.setItem(KEY_CUSTOM_LIST, JSON.stringify(customs));
+      setIngredient(id, true);
+    }
   }
   input.value = "";
   renderAll();
@@ -2348,6 +2761,10 @@ document.getElementById("resetIngBtn").addEventListener("click", () => {
 document.getElementById("coupangPickMore").addEventListener("click", () => {
   pickExpanded = !pickExpanded;
   renderPicks();
+});
+document.getElementById("ingredientRecToggle").addEventListener("click", () => {
+  recCollapsed = !recCollapsed;
+  renderIngredientRecommendations(computeRecipes());
 });
 document.getElementById("clearCartDoneBtn").addEventListener("click", () => {
   getCartItems().filter(x => x.done).forEach(x => removeFromCart(x.id));
@@ -2788,6 +3205,137 @@ document.getElementById("settingsSaveBtn").addEventListener("click", () => {
   if (cookBtn && cookBtn.dataset.recipeId && !cookBtn.classList.contains("done")) {
     cookBtn.textContent = `오늘 이걸로 배달 참기 (+${saving.toLocaleString("ko-KR")}원)`;
   }
+});
+
+/* ── 사용자 기록 JSON 백업·복원 ─────────────────── */
+const BACKUP_APP_ID = "baedalchamgi";
+const BACKUP_VERSION = 1;
+const BACKUP_KEY_PREFIXES = [KEY_PREFIX_ING, KEY_PREFIX_CART];
+const BACKUP_EXACT_KEYS = [KEY_CUSTOM_LIST, SAVINGS_KEY, SAVINGS_SETTINGS_KEY];
+
+function isBackupKey(key) {
+  if (typeof key !== "string") return false;
+  return BACKUP_EXACT_KEYS.includes(key) || BACKUP_KEY_PREFIXES.some(p => key.startsWith(p) && key.length > p.length);
+}
+
+function buildBackupPayload() {
+  const keys = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && isBackupKey(k)) keys.push(k);
+  }
+  keys.sort();
+  const data = {};
+  keys.forEach(k => {
+    const v = localStorage.getItem(k);
+    if (typeof v === "string") data[k] = v;
+  });
+  return { app: BACKUP_APP_ID, version: BACKUP_VERSION, exportedAt: new Date().toISOString(), data };
+}
+
+function validateBackupData(data) {
+  const entries = Object.entries(data);
+  if (!entries.length) return "백업 데이터가 비어 있어 복원하지 않았어요.";
+  for (const [k, v] of entries) {
+    if (!isBackupKey(k) || typeof v !== "string") {
+      return "배달참기 백업 형식이 아니에요. ‘기록 백업 복사’로 만든 JSON을 그대로 붙여넣어 주세요.";
+    }
+  }
+  const tryJson = (k, check) => {
+    if (!(k in data)) return true;
+    try { return check(JSON.parse(data[k])); } catch { return false; }
+  };
+  if (!tryJson(KEY_CUSTOM_LIST, x => Array.isArray(x))) return "백업 안의 직접 추가 재료 데이터가 손상되어 복원하지 않았어요.";
+  if (!tryJson(SAVINGS_KEY, x => Array.isArray(x))) return "백업 안의 절약 기록 데이터가 손상되어 복원하지 않았어요.";
+  if (!tryJson(SAVINGS_SETTINGS_KEY, x => x && typeof x === "object" && !Array.isArray(x))) return "백업 안의 절약 기준 설정 데이터가 손상되어 복원하지 않았어요.";
+  return "";
+}
+
+function parseBackupJson(text) {
+  const raw = String(text || "").trim();
+  if (!raw) throw new Error("붙여넣은 내용이 비어 있어요. 복원할 백업 JSON을 붙여넣어 주세요.");
+  let parsed;
+  try { parsed = JSON.parse(raw); } catch { throw new Error("JSON 형식이 아니에요. ‘기록 백업 복사’로 만든 내용을 그대로 붙여넣어 주세요."); }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("배달참기 백업 형식이 아니에요.");
+  let data;
+  if (parsed.app === BACKUP_APP_ID && parsed.data && typeof parsed.data === "object" && !Array.isArray(parsed.data)) {
+    data = parsed.data;
+  } else if (Object.keys(parsed).length && Object.keys(parsed).every(k => isBackupKey(k))) {
+    data = parsed; // data 부분만 붙여넣은 경우도 허용
+  } else {
+    throw new Error("배달참기 백업 형식이 아니에요. ‘기록 백업 복사’로 만든 JSON을 그대로 붙여넣어 주세요.");
+  }
+  const problem = validateBackupData(data);
+  if (problem) throw new Error(problem);
+  return data;
+}
+
+function replaceBackupData(data) {
+  const removeKeys = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && isBackupKey(k)) removeKeys.push(k);
+  }
+  removeKeys.forEach(k => localStorage.removeItem(k));
+  Object.keys(data).forEach(k => localStorage.setItem(k, data[k]));
+}
+
+const backupCopyArea = document.getElementById("backupCopyArea");
+const backupInputArea = document.getElementById("backupInputArea");
+const backupMsgEl = document.getElementById("backupMsg");
+
+function setBackupMsg(text, tone) {
+  backupMsgEl.textContent = text;
+  backupMsgEl.className = "backup-msg" + (tone ? " " + tone : "");
+}
+
+async function copyBackupJson() {
+  const text = JSON.stringify(buildBackupPayload());
+  backupCopyArea.value = text;
+  backupCopyArea.hidden = false;
+  let copied = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    }
+  } catch {}
+  if (!copied) {
+    try {
+      backupCopyArea.focus();
+      backupCopyArea.select();
+      backupCopyArea.setSelectionRange(0, text.length);
+      copied = document.execCommand("copy");
+    } catch { copied = false; }
+  }
+  setBackupMsg(
+    copied
+      ? "기록 백업을 클립보드에 복사했어요. 기기를 바꿀 때 이 내용을 붙여넣어 복원하세요."
+      : "클립보드 복사가 막혀 있어요. 아래 칸의 JSON을 길게 눌러 직접 복사해 주세요.",
+    copied ? "ok" : "warn"
+  );
+  return text;
+}
+
+document.getElementById("backupCopyBtn").addEventListener("click", copyBackupJson);
+document.getElementById("backupRestoreBtn").addEventListener("click", () => {
+  let data;
+  try { data = parseBackupJson(backupInputArea.value); } catch (err) { setBackupMsg(err.message, "err"); return; }
+  const before = buildBackupPayload().data;
+  try {
+    replaceBackupData(data);
+  } catch {
+    try { replaceBackupData(before); } catch {}
+    setBackupMsg("이 기기의 저장 공간에 기록하지 못해 기존 데이터를 그대로 두었어요.", "err");
+    return;
+  }
+  backupInputArea.value = "";
+  backupCopyArea.value = "";
+  backupCopyArea.hidden = true;
+  setBackupMsg("백업을 복원했어요! 재료 선택·장보기·절약 기록·설정을 되살렸어요.", "ok");
+  closeSavingsSettings();
+  renderAll();
+  showToast("백업을 복원했어요! 기록·재료·설정을 되살렸어요.");
 });
 
 /* ── GA4 핵심 이벤트 · UTM 훅 ───────────────────── */
