@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>배달참기 — 남은 재료로 배달 참기 &amp; 아낀 식비 정산</title>
-<link rel="canonical" href="https://hagojobstudio.github.io/Fridge-recipe/">
+<link rel="canonical" href="https://baedalchamgi.hagojobstudio.workers.dev/">
 <meta name="description" content="배달참기 — 냉장고 파먹기로 남은 재료를 고르면 바로 되는 레시피를 찾아 주고, 배달 참은 돈을 아낀 식비 정산서로 정산해 보세요. 자취생 10분 컷·에어프라이어 레시피 수록.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="배달참기">
-<meta property="og:url" content="https://hagojobstudio.github.io/Fridge-recipe/">
+<meta property="og:url" content="https://baedalchamgi.hagojobstudio.workers.dev/">
 <meta property="og:title" content="배달참기 — 남은 재료로 배달 참기 &amp; 아낀 식비 정산">
 <meta property="og:description" content="오늘 뭐 먹지? 냉장고 파먹기로 있는 재료를 골라 만드는 자취생 10분 컷·에어프라이어 레시피를 찾고, 배달 참은 돈으로 아낀 식비를 정산해 보세요.">
 <meta name="google-site-verification" content="_-VkK8RT0ybDdiAQ4eYaoRp1PlMihmW-CvBWiQFP4Js" />
@@ -2629,7 +2629,7 @@ function drawReceiptCanvas() {
   ctx.textAlign = "center";
   ctx.fillStyle = FAINT;
   setFont(600, 26);
-  ctx.fillText("배달참기 · hagojobstudio.github.io/Fridge-recipe", 540, 1258, 700);
+  ctx.fillText("배달참기 · baedalchamgi.hagojobstudio.workers.dev", 540, 1258, 700);
 
   // 도장
   ctx.save();
@@ -2792,10 +2792,10 @@ document.getElementById("settingsSaveBtn").addEventListener("click", () => {
 
 /* ── GA4 핵심 이벤트 · UTM 훅 ───────────────────── */
 // 측정 ID가 비어 있으면 외부 요청 없이 조용히 비활성화된다. ID를 채우면 자동으로 gtag.js를 불러온다.
-const GA_MEASUREMENT_ID = "";
+const GA_MEASUREMENT_ID = "G-GVCE5HYF2X";
 const UTM_KEY = "fridge_utm_session_v1";
 const UTM_FIELDS = ["utm_source", "utm_medium", "utm_campaign"];
-const APP_BASE_URL = "https://hagojobstudio.github.io/Fridge-recipe/";
+const APP_BASE_URL = "https://baedalchamgi.hagojobstudio.workers.dev/";
 
 function initGA() {
   if (!GA_MEASUREMENT_ID) return;

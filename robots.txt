@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hagojobstudio.github.io/Fridge-recipe/sitemap.xml
+Sitemap: https://baedalchamgi.hagojobstudio.workers.dev/sitemap.xml
