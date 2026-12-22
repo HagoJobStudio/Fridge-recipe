@@ -3,17 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>냉장고 파먹기 — 남은 재료로 오늘 메뉴 찾기</title>
+<title>배달참기 — 남은 재료로 배달 참기 &amp; 아낀 식비 정산</title>
 <link rel="canonical" href="https://hagojobstudio.github.io/Fridge-recipe/">
-<meta name="description" content="냉장고 파먹기 — 있는 재료로 자취생 10분 컷·에어프라이어 레시피를 찾고, 아낀 식비 카운터로 절약 금액을 기록해 보세요.">
+<meta name="description" content="배달참기 — 냉장고 파먹기로 남은 재료를 고르면 바로 되는 레시피를 찾아 주고, 배달 참은 돈을 아낀 식비 정산서로 정산해 보세요. 자취생 10분 컷·에어프라이어 레시피 수록.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="냉장고 파먹기">
+<meta property="og:site_name" content="배달참기">
 <meta property="og:url" content="https://hagojobstudio.github.io/Fridge-recipe/">
-<meta property="og:title" content="냉장고 파먹기 — 남은 재료로 오늘 메뉴 찾기">
-<meta property="og:description" content="오늘 뭐 먹지? 있는 재료로 만드는 자취생 10분 컷·에어프라이어 레시피를 찾고, 아낀 식비 카운터로 절약 금액도 기록해 보세요.">
+<meta property="og:title" content="배달참기 — 남은 재료로 배달 참기 &amp; 아낀 식비 정산">
+<meta property="og:description" content="오늘 뭐 먹지? 냉장고 파먹기로 있는 재료를 골라 만드는 자취생 10분 컷·에어프라이어 레시피를 찾고, 배달 참은 돈으로 아낀 식비를 정산해 보세요.">
 <meta name="google-site-verification" content="_-VkK8RT0ybDdiAQ4eYaoRp1PlMihmW-CvBWiQFP4Js" />
 <meta name="naver-site-verification" content="1ea6c857ad0f01f263255f2e82432b93e8f5f150" />
+<meta name="theme-color" content="#A8DED1">
+<meta name="apple-mobile-web-app-title" content="배달참기">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -793,6 +801,181 @@ button:focus-visible, input:focus-visible {
 }
 .cook-btn.done { background: var(--ok-bg); color: var(--ok); }
 .cook-note { margin: 0; font-size: 11.5px; color: var(--faint); text-align: center; line-height: 1.4; }
+
+/* 레벨업 칭호 & 정산서 */
+.level-block { display: flex; flex-direction: column; gap: 6px; }
+.level-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.level-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--lav-bg);
+  color: var(--lav-ink);
+}
+.level-next { font-size: 11.5px; font-weight: 600; color: var(--quiet); }
+.level-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--fill);
+  overflow: hidden;
+}
+.level-progress > span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--key);
+  transition: width 260ms ease-out;
+}
+.receipt-btn {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 14px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* 랜덤 룰렛 */
+.roulette-btn {
+  width: 100%;
+  min-height: 52px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  border: 1.5px dashed var(--key);
+  font-size: 15.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.roul-kicker { font-size: 12.5px; font-weight: 700; color: var(--quiet); margin-bottom: 4px; }
+.roul-result {
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  border-radius: 18px;
+  padding: 20px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  min-height: 210px;
+  justify-content: center;
+}
+.roul-name { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+.roul-name.rolling { opacity: .55; }
+.roul-meta { font-size: 13px; color: var(--hero-sub); }
+.roul-status { font-size: 13px; font-weight: 600; color: var(--hero-sub); line-height: 1.4; }
+.roul-desc { font-size: 14px; color: var(--hero-sub); line-height: 1.45; }
+.roul-desc:empty, .roul-meta:empty { display: none; }
+.roul-missing {
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--hero-tile);
+  border-radius: 10px;
+  padding: 6px 10px;
+  line-height: 1.4;
+}
+.roul-missing[hidden] { display: none; }
+.roul-actions { display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px; }
+.roul-actions button { min-height: 48px; border-radius: 14px; }
+.roul-actions button:disabled { opacity: .5; cursor: default; }
+.roul-actions button:disabled:active { transform: none; }
+
+/* 정산서 미리보기 */
+.receipt-img {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  border-radius: 14px;
+  border: 1px solid var(--line-soft);
+  box-shadow: 0 6px 18px rgb(75 55 48 / .12);
+  background: #FFF9EF;
+}
+.receipt-download {
+  text-decoration: none;
+  min-height: 48px;
+  border-radius: 14px;
+}
+
+/* PWA 홈 화면 추가 안내 */
+.top-left > div { min-width: 0; }
+.pwa-link-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  color: var(--quiet);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.pwa-sheet { gap: 14px; }
+.pwa-hero {
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pwa-hero strong { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+.pwa-hero span { font-size: 13px; color: var(--hero-sub); line-height: 1.45; }
+.pwa-step {
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pwa-step-title { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.pwa-step-body { font-size: 13px; color: var(--quiet); line-height: 1.5; }
+.pwa-step-body b { color: var(--text); font-weight: 700; }
+.pwa-warn {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--warn);
+  background: var(--warn-bg);
+  border-radius: 12px;
+  padding: 10px 12px;
+  line-height: 1.45;
+}
+.pwa-install-btn {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 14px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 15px;
+  font-weight: 700;
+}
+.pwa-install-btn[hidden] { display: none; }
+.pwa-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pwa-actions button { min-height: 44px; border-radius: 14px; }
 </style>
 </head>
 <body>
@@ -808,10 +991,11 @@ button:focus-visible, input:focus-visible {
         </svg>
       </div>
       <div>
-        <h1>냉장고 파먹기</h1>
-        <p>남은 재료로 오늘 메뉴 찾고, 부족한 것만 딱 담기</p>
+        <h1>배달참기</h1>
+        <p>있는 재료로 한 끼 해 먹고, 배달 참은 돈 정산하기</p>
       </div>
     </div>
+    <button type="button" class="pwa-link-btn" id="pwaGuideOpenBtn" aria-label="앱처럼 쓰기 안내">📲 앱처럼 쓰기</button>
   </header>
 
   <section class="hero" aria-label="요약">
@@ -855,8 +1039,18 @@ button:focus-visible, input:focus-visible {
         <button type="button" class="savings-btn" id="savingsResetBtn" disabled>초기화</button>
       </div>
     </div>
+    <div class="level-block">
+      <div class="level-top">
+        <span class="level-badge" id="levelBadge">Lv.0 배달앱 켜기 직전</span>
+        <span class="level-next" id="levelNext">다음 칭호까지 1끼</span>
+      </div>
+      <div class="level-progress" id="levelProgress" role="progressbar" aria-label="다음 칭호까지 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="levelBar"></span>
+      </div>
+    </div>
     <div class="savings-msg" id="savingsMsg" aria-live="polite">오늘 첫 끼 해 먹고 기록해 보세요</div>
-    <div class="savings-note">배달·외식 1끼 10,000원 절약 기준 (개인 기기 저장)</div>
+    <div class="savings-note">배달·외식 1끼 10,000원 절약 기준 · 이번 달 기록으로 칭호가 올라가요 (개인 기기 저장)</div>
+    <button type="button" class="receipt-btn" id="openReceiptBtn">🧾 정산서 저장</button>
   </section>
 
   <nav class="tabs" role="tablist" aria-label="화면 전환">
@@ -881,6 +1075,10 @@ button:focus-visible, input:focus-visible {
       </div>
       <div id="ingredientGroups" style="display:flex;flex-direction:column;gap:12px;"></div>
     </section>
+
+    <button type="button" class="roulette-btn" id="rouletteBtn">
+      <span aria-hidden="true">🎲</span> 오늘 뭐 해 먹지? 랜덤 뽑기
+    </button>
 
     <div class="chip-scroll" style="margin-bottom:12px;" role="group" aria-label="레시피 필터">
       <button class="chip active" data-filter="all">전체 메뉴</button>
@@ -936,7 +1134,7 @@ button:focus-visible, input:focus-visible {
     </div>
 
     <div style="display:flex;flex-direction:column;gap:6px;">
-      <button type="button" class="cook-btn" id="sheetCookBtn">오늘 이걸로 해 먹었어요 (+10,000원)</button>
+      <button type="button" class="cook-btn" id="sheetCookBtn">오늘 이걸로 배달 참기 (+10,000원)</button>
       <p class="cook-note">배달·외식 대신 해 먹은 끼니를 이번 달 아낀 식비에 더해요.</p>
     </div>
 
@@ -953,6 +1151,77 @@ button:focus-visible, input:focus-visible {
     <div style="display:flex;flex-direction:column;gap:8px;">
       <div class="cat-label">간단 조리법</div>
       <div class="step-list" id="sheetSteps"></div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="rouletteBackdrop" role="dialog" aria-modal="true" aria-labelledby="rouletteTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div>
+        <div class="roul-kicker">🎲 오늘의 랜덤 뽑기</div>
+        <h2 class="sheet-title" id="rouletteTitle">오늘 뭐 해 먹지?</h2>
+      </div>
+      <button class="close-btn" id="rouletteCloseBtn" aria-label="닫기">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="roul-result" id="rouletteResult" aria-live="polite">
+      <div class="roul-name" id="rouletteName">…</div>
+      <div class="roul-meta" id="rouletteMeta"></div>
+      <div class="roul-status" id="rouletteStatus"></div>
+      <div class="roul-desc" id="rouletteDesc"></div>
+      <div class="roul-missing" id="rouletteMissing" hidden></div>
+    </div>
+    <div class="roul-actions">
+      <button type="button" class="btn-soft" id="rouletteAgainBtn">🔄 다시 돌리기</button>
+      <button type="button" class="btn-primary" id="rouletteOpenBtn">레시피 보기 &amp; 배달 참기</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="receiptBackdrop" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div>
+        <h2 class="sheet-title" id="receiptTitle">배달참기 정산서 미리보기</h2>
+        <div class="card-cap" style="margin-top:4px;">이번 달 배달 참은 기록으로 만든 정산서예요</div>
+      </div>
+      <button class="close-btn" id="receiptCloseBtn" aria-label="닫기">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <img class="receipt-img" id="receiptImg" alt="배달참기 정산서 이미지">
+    <a class="btn-primary receipt-download" id="receiptDownload" download="baedal-chamgi-receipt.png" href="#">⬇️ 이미지 저장</a>
+    <p class="cook-note">휴대폰에서는 이미지를 길게 눌러 사진에 저장할 수도 있어요.</p>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="pwaBackdrop" role="dialog" aria-modal="true" aria-labelledby="pwaTitle">
+  <div class="sheet pwa-sheet">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="pwaTitle" style="font-size:18px;">📲 배달참기, 홈 화면에 두고 앱처럼 쓰세요!</h2>
+      <button class="close-btn" id="pwaCloseBtn" aria-label="닫기">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="pwa-hero">
+      <strong>기록·레벨이 안전하게 유지되고, 1초 만에 열려요.</strong>
+      <span>홈 화면에 추가하면 주소창 없이 앱처럼 바로 열려요.</span>
+    </div>
+    <div class="pwa-step">
+      <div class="pwa-step-title"><span aria-hidden="true">🍎</span> iPhone (Safari)</div>
+      <div class="pwa-step-body">하단 <b>공유(□↑)</b> 버튼 → <b>홈 화면에 추가</b> → <b>추가</b></div>
+    </div>
+    <div class="pwa-step">
+      <div class="pwa-step-title"><span aria-hidden="true">🤖</span> Android (Chrome)</div>
+      <div class="pwa-step-body">오른쪽 위 <b>⋮ 메뉴</b> → <b>홈 화면에 추가</b> → <b>추가</b></div>
+    </div>
+    <button type="button" class="pwa-install-btn" id="pwaInstallBtn" hidden>📲 바로 추가하기</button>
+    <div class="pwa-warn">카톡·스레드 같은 인앱 브라우저에선 기록이 초기화될 수 있어요. Safari/Chrome으로 열어 주세요!</div>
+    <div class="pwa-actions">
+      <button type="button" class="btn-soft" id="pwaDismissBtn">오늘은 닫기</button>
+      <button type="button" class="btn-primary" id="pwaNeverBtn">다시 보지 않기</button>
     </div>
   </div>
 </div>
@@ -1713,16 +1982,49 @@ function savingsMessage(amount) {
   return "오늘 첫 끼 해 먹고 기록해 보세요";
 }
 
+const LEVEL_TIERS = [
+  { min: 0, level: 0, title: "배달앱 켜기 직전", next: 1 },
+  { min: 1, level: 1, title: "배달앱 눈치 보는 중", next: 3 },
+  { min: 3, level: 2, title: "배달앱 삭제 고민러", next: 5 },
+  { min: 5, level: 3, title: "냉털 입문자", next: 10 },
+  { min: 10, level: 4, title: "배달비 파괴자", next: 20 },
+  { min: 20, level: 5, title: "자취 고인물", next: 30 },
+  { min: 30, level: 6, title: "집밥 마스터", next: 50 }
+];
+
+// 이번 달 배달 참은 횟수 기준 레벨/칭호 (50끼부터는 10끼마다 Lv.7, 8, 9 ... 무한 레벨업)
+function levelInfoFor(count) {
+  if (count >= 50) {
+    const extra = Math.floor((count - 50) / 10);
+    const start = 50 + extra * 10;
+    return { level: 7 + extra, title: "전설의 냉털왕", start, next: start + 10 };
+  }
+  let tier = LEVEL_TIERS[0];
+  for (const t of LEVEL_TIERS) if (count >= t.min) tier = t;
+  return { ...tier, start: tier.min };
+}
+
+function levelLabel(info) { return `Lv.${info.level} ${info.title}`; }
+
 function renderSavings() {
   const { month } = localDateParts();
   const list = readSavings();
   const monthList = list.filter(x => x.month === month);
+  const count = monthList.length;
   const total = monthList.reduce((sum, x) => sum + x.amount, 0);
   document.getElementById("savingsAmount").textContent = `${total.toLocaleString("ko-KR")}원`;
-  document.getElementById("savingsCount").textContent = `${monthList.length}끼`;
+  document.getElementById("savingsCount").textContent = `${count}끼`;
   document.getElementById("savingsMsg").textContent = savingsMessage(total);
-  document.getElementById("savingsUndoBtn").disabled = monthList.length === 0;
+  document.getElementById("savingsUndoBtn").disabled = count === 0;
   document.getElementById("savingsResetBtn").disabled = list.length === 0;
+
+  const lv = levelInfoFor(count);
+  const span = Math.max(1, lv.next - lv.start);
+  const pct = Math.max(0, Math.min(100, Math.round(((count - lv.start) / span) * 100)));
+  document.getElementById("levelBadge").textContent = levelLabel(lv);
+  document.getElementById("levelBar").style.width = `${pct}%`;
+  document.getElementById("levelProgress").setAttribute("aria-valuenow", String(pct));
+  document.getElementById("levelNext").textContent = `다음 칭호까지 ${lv.next - count}끼`;
 }
 
 function openSheet(recipeId) {
@@ -1732,6 +2034,7 @@ function openSheet(recipeId) {
 
   document.getElementById("sheetTitle").textContent = r.name;
   document.getElementById("sheetMeta").textContent = `${r.time}분 · ${r.level} · 보유 ${r.have.length}/${r.ings.length}`;
+  const cookBtnText = `오늘 이걸로 배달 참기 (+${SAVINGS_PER_MEAL.toLocaleString("ko-KR")}원)`;
 
   const sheetBadges = document.getElementById("sheetBadges");
   sheetBadges.innerHTML = "";
@@ -1741,7 +2044,7 @@ function openSheet(recipeId) {
   const cookBtn = document.getElementById("sheetCookBtn");
   cookBtn.dataset.recipeId = r.id;
   cookBtn.classList.remove("done");
-  cookBtn.textContent = `오늘 이걸로 해 먹었어요 (+${SAVINGS_PER_MEAL.toLocaleString("ko-KR")}원)`;
+  cookBtn.textContent = cookBtnText;
 
   const missWrap = document.getElementById("sheetMissingWrap");
   const missList = document.getElementById("sheetMissingList");
@@ -1885,11 +2188,369 @@ document.getElementById("sheetCookBtn").addEventListener("click", function () {
   const btn = this;
   cookFeedbackTimer = setTimeout(() => {
     btn.classList.remove("done");
-    btn.textContent = `오늘 이걸로 해 먹었어요 (+${SAVINGS_PER_MEAL.toLocaleString("ko-KR")}원)`;
+    btn.textContent = `오늘 이걸로 배달 참기 (+${SAVINGS_PER_MEAL.toLocaleString("ko-KR")}원)`;
   }, COOK_FEEDBACK_MS);
 });
 document.getElementById("savingsUndoBtn").addEventListener("click", undoLastSavings);
 document.getElementById("savingsResetBtn").addEventListener("click", resetSavings);
+
+/* ── 오늘의 랜덤 룰렛 ───────────────────────────── */
+let rouletteTimer = null;
+let roulettePickId = null;
+
+function prefersReducedMotion() {
+  return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function rollRoulette() {
+  const computed = computeRecipes();
+  const ready = computed.filter(r => r.missing.length === 0);
+  let pool;
+  let isReady = true;
+  if (ready.length) {
+    pool = ready;
+  } else {
+    isReady = false;
+    const minMissing = Math.min(...computed.map(r => r.missing.length));
+    pool = computed.filter(r => r.missing.length === minMissing);
+  }
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  roulettePickId = pick.id;
+
+  clearTimeout(rouletteTimer);
+  const nameEl = document.getElementById("rouletteName");
+  const metaEl = document.getElementById("rouletteMeta");
+  const statusEl = document.getElementById("rouletteStatus");
+  const descEl = document.getElementById("rouletteDesc");
+  const missEl = document.getElementById("rouletteMissing");
+  const againBtn = document.getElementById("rouletteAgainBtn");
+  const openBtn = document.getElementById("rouletteOpenBtn");
+
+  const showFinal = () => {
+    nameEl.classList.remove("rolling");
+    nameEl.textContent = pick.name;
+    metaEl.textContent = `${pick.time}분 · ${pick.level} · 보유 ${pick.have.length}/${pick.ings.length}`;
+    statusEl.textContent = isReady
+      ? "지금 있는 재료로 바로 만들 수 있는 메뉴 중에서 골랐어요! 🎉"
+      : `지금 바로 되는 메뉴가 없어서, 부족한 재료가 가장 적은 메뉴(${pick.missing.length}개 부족)에서 골랐어요.`;
+    descEl.textContent = pick.desc;
+    if (pick.missing.length) {
+      const ingMap = getAllIngredientsMap();
+      missEl.textContent = "부족한 재료: " + pick.missing.map(id => ingMap.get(id)?.label || id).join(", ");
+      missEl.hidden = false;
+    } else {
+      missEl.textContent = "";
+      missEl.hidden = true;
+    }
+    againBtn.disabled = false;
+    openBtn.disabled = false;
+  };
+
+  metaEl.textContent = "";
+  statusEl.textContent = "🎲 룰렛 돌리는 중...";
+  descEl.textContent = "";
+  missEl.hidden = true;
+  missEl.textContent = "";
+  againBtn.disabled = true;
+  openBtn.disabled = true;
+  nameEl.classList.add("rolling");
+
+  if (prefersReducedMotion()) { showFinal(); return; }
+
+  const rollNames = (pool.length > 1 ? pool : computed).map(r => r.name);
+  const duration = 760;
+  const started = performance.now();
+  let step = 0;
+  const tick = () => {
+    const elapsed = performance.now() - started;
+    if (elapsed >= duration) { showFinal(); return; }
+    nameEl.textContent = rollNames[step % rollNames.length];
+    step++;
+    const interval = 55 + Math.round((elapsed / duration) * 110);
+    rouletteTimer = setTimeout(tick, interval);
+  };
+  rouletteTimer = setTimeout(tick, 0);
+}
+
+function openRoulette() {
+  document.getElementById("rouletteBackdrop").classList.add("open");
+  rollRoulette();
+}
+function closeRoulette() {
+  clearTimeout(rouletteTimer);
+  document.getElementById("rouletteBackdrop").classList.remove("open");
+}
+
+document.getElementById("rouletteBtn").addEventListener("click", openRoulette);
+document.getElementById("rouletteAgainBtn").addEventListener("click", rollRoulette);
+document.getElementById("rouletteOpenBtn").addEventListener("click", () => {
+  const id = roulettePickId;
+  closeRoulette();
+  if (id) openSheet(id);
+});
+document.getElementById("rouletteCloseBtn").addEventListener("click", closeRoulette);
+document.getElementById("rouletteBackdrop").addEventListener("click", e => { if (e.target.id === "rouletteBackdrop") closeRoulette(); });
+
+/* ── 절약 성적표(정산서) Canvas 이미지 ─────────────── */
+function rrPath(ctx, x, y, w, h, r) {
+  const rad = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  if (typeof ctx.roundRect === "function") {
+    ctx.roundRect(x, y, w, h, rad);
+    return;
+  }
+  ctx.moveTo(x + rad, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rad);
+  ctx.arcTo(x + w, y + h, x, y + h, rad);
+  ctx.arcTo(x, y + h, x, y, rad);
+  ctx.arcTo(x, y, x + w, y, rad);
+  ctx.closePath();
+}
+
+function drawReceiptCanvas() {
+  const now = new Date();
+  const { month } = localDateParts(now);
+  const monthList = readSavings().filter(x => x.month === month);
+  const count = monthList.length;
+  const total = monthList.reduce((sum, x) => sum + x.amount, 0);
+  const lv = levelInfoFor(count);
+  const recipeNames = new Map(RECIPES.map(r => [r.id, r.name]));
+  const recent = [];
+  for (let i = monthList.length - 1; i >= 0 && recent.length < 3; i--) {
+    const nm = recipeNames.get(monthList[i].recipeId);
+    if (nm && !recent.includes(nm)) recent.push(nm);
+  }
+  const money = total.toLocaleString("ko-KR");
+
+  const W = 1080, H = 1350;
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  const FONT = 'Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif';
+  const setFont = (weight, size) => { ctx.font = `${weight} ${size}px ${FONT}`; };
+  const BROWN = "#4B3730", QUIET = "#6B5147", FAINT = "#9E887F", GREEN = "#2D6659",
+    MINT_SOFT = "#DDF4EE", GROUND = "#FFF9EF", PAPER = "#FFFFFF", LINE = "#E7DACA", DASH = "#CDB9A6";
+
+  // 바탕
+  ctx.fillStyle = GROUND;
+  ctx.fillRect(0, 0, W, H);
+
+  // 영수증 종이
+  ctx.save();
+  ctx.shadowColor = "rgba(75,55,48,.14)";
+  ctx.shadowBlur = 30;
+  ctx.shadowOffsetY = 14;
+  rrPath(ctx, 64, 64, W - 128, H - 128, 40);
+  ctx.fillStyle = PAPER;
+  ctx.fill();
+  ctx.restore();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = LINE;
+  rrPath(ctx, 64, 64, W - 128, H - 128, 40);
+  ctx.stroke();
+
+  // 상단 스튜디오 알약
+  rrPath(ctx, 540 - 196, 112, 392, 58, 29);
+  ctx.fillStyle = MINT_SOFT;
+  ctx.fill();
+  ctx.fillStyle = GREEN;
+  setFont(700, 26);
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("HAGOJOB STUDIO", 540, 142, 330);
+
+  // 제목 · 월
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = BROWN;
+  setFont(800, 84);
+  ctx.fillText("배달참기 정산서", 540, 292, 760);
+  ctx.fillStyle = QUIET;
+  setFont(600, 42);
+  ctx.fillText(`${now.getFullYear()}년 ${now.getMonth() + 1}월`, 540, 362);
+
+  // 점선 구분선
+  const dashed = y => {
+    ctx.save();
+    ctx.setLineDash([16, 14]);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = DASH;
+    ctx.beginPath();
+    ctx.moveTo(120, y);
+    ctx.lineTo(960, y);
+    ctx.stroke();
+    ctx.restore();
+  };
+  dashed(412);
+
+  // 항목 행
+  const row = (label, value, y, valueSize = 52) => {
+    ctx.textAlign = "left";
+    ctx.fillStyle = QUIET;
+    setFont(600, 42);
+    ctx.fillText(label, 132, y, 420);
+    ctx.textAlign = "right";
+    ctx.fillStyle = BROWN;
+    setFont(800, valueSize);
+    ctx.fillText(value, 948, y, 500);
+  };
+  row("배달 참은 횟수", `${count}끼`, 500, 54);
+  row("1끼 절약 기준", "10,000원", 580, 48);
+  ctx.textAlign = "right";
+  ctx.fillStyle = FAINT;
+  setFont(500, 28);
+  ctx.fillText("(배달·외식 차액 추정)", 948, 628, 500);
+
+  dashed(676);
+
+  // 총 아낀 식비 강조 패널
+  rrPath(ctx, 112, 708, 856, 262, 38);
+  ctx.fillStyle = MINT_SOFT;
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "rgba(45,102,89,.16)";
+  rrPath(ctx, 112, 708, 856, 262, 38);
+  ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.fillStyle = GREEN;
+  setFont(700, 40);
+  ctx.fillText("총 아낀 식비", 540, 786);
+  ctx.fillStyle = GREEN;
+  setFont(800, money.length > 8 ? 92 : 118);
+  ctx.fillText(`${money}원`, 540, 910, 780);
+
+  // 현재 칭호
+  row("현재 칭호", levelLabel(lv), 1048, 46);
+
+  // 최근 해 먹은 메뉴 (기록 있을 때만)
+  if (recent.length) {
+    ctx.textAlign = "left";
+    ctx.fillStyle = QUIET;
+    setFont(600, 38);
+    ctx.fillText("최근 해 먹은 메뉴", 132, 1126, 420);
+    ctx.textAlign = "right";
+    ctx.fillStyle = BROWN;
+    setFont(600, 34);
+    ctx.fillText(recent.join(" · "), 948, 1178, 620);
+  }
+
+  // 점선 + 푸터
+  dashed(1216);
+  ctx.textAlign = "center";
+  ctx.fillStyle = FAINT;
+  setFont(600, 26);
+  ctx.fillText("배달참기 · hagojobstudio.github.io/Fridge-recipe", 540, 1258, 700);
+
+  // 도장
+  ctx.save();
+  ctx.translate(902, 204);
+  ctx.rotate(-0.2);
+  ctx.globalAlpha = 0.82;
+  ctx.strokeStyle = "#C0795A";
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.arc(0, 0, 62, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.arc(0, 0, 52, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillStyle = "#C0795A";
+  ctx.textAlign = "center";
+  setFont(800, 30);
+  ctx.fillText("배달", 0, -4);
+  ctx.fillText("참기", 0, 30);
+  ctx.restore();
+
+  return c;
+}
+
+async function openReceipt() {
+  try {
+    if (document.fonts && document.fonts.load) {
+      await Promise.all(
+        ["600 40px Pretendard", "700 40px Pretendard", "800 80px Pretendard"].map(f => document.fonts.load(f, "배달참기 정산서 0원"))
+      );
+    }
+  } catch {}
+  try {
+    const url = drawReceiptCanvas().toDataURL("image/png");
+    document.getElementById("receiptImg").src = url;
+    document.getElementById("receiptDownload").href = url;
+    document.getElementById("receiptBackdrop").classList.add("open");
+  } catch (err) {
+    console.error("정산서 생성 실패", err);
+  }
+}
+function closeReceipt() { document.getElementById("receiptBackdrop").classList.remove("open"); }
+document.getElementById("openReceiptBtn").addEventListener("click", openReceipt);
+document.getElementById("receiptCloseBtn").addEventListener("click", closeReceipt);
+document.getElementById("receiptBackdrop").addEventListener("click", e => { if (e.target.id === "receiptBackdrop") closeReceipt(); });
+
+/* ── PWA 홈 화면 추가 안내 ───────────────────────── */
+const PWA_GUIDE_KEY = "baedal_pwa_guide_dismissed_v1";
+const PWA_GUIDE_SNOOZE_KEY = "baedal_pwa_guide_snooze_v1";
+let deferredInstallPrompt = null;
+
+function isStandaloneMode() {
+  return (typeof window.matchMedia === "function" && (window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches || window.matchMedia("(display-mode: minimal-ui)").matches)) || window.navigator.standalone === true;
+}
+function pwaGuideDismissed() {
+  try { return localStorage.getItem(PWA_GUIDE_KEY) === "1"; } catch { return false; }
+}
+function pwaGuideSnoozedToday() {
+  try { return localStorage.getItem(PWA_GUIDE_SNOOZE_KEY) === localDateParts().date; } catch { return false; }
+}
+function openPwaGuide() {
+  if (isStandaloneMode()) return;
+  document.getElementById("pwaBackdrop").classList.add("open");
+}
+function closePwaGuide() { document.getElementById("pwaBackdrop").classList.remove("open"); }
+
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const btn = document.getElementById("pwaInstallBtn");
+  if (btn) btn.hidden = false;
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  try { localStorage.setItem(PWA_GUIDE_KEY, "1"); } catch {}
+  closePwaGuide();
+});
+document.getElementById("pwaInstallBtn").addEventListener("click", async () => {
+  if (!deferredInstallPrompt) return;
+  try {
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+  } catch {}
+  deferredInstallPrompt = null;
+  document.getElementById("pwaInstallBtn").hidden = true;
+  try { localStorage.setItem(PWA_GUIDE_KEY, "1"); } catch {}
+  closePwaGuide();
+});
+document.getElementById("pwaCloseBtn").addEventListener("click", closePwaGuide);
+document.getElementById("pwaDismissBtn").addEventListener("click", () => {
+  try { localStorage.setItem(PWA_GUIDE_SNOOZE_KEY, localDateParts().date); } catch {}
+  closePwaGuide();
+});
+document.getElementById("pwaNeverBtn").addEventListener("click", () => {
+  try { localStorage.setItem(PWA_GUIDE_KEY, "1"); } catch {}
+  closePwaGuide();
+});
+document.getElementById("pwaBackdrop").addEventListener("click", e => { if (e.target.id === "pwaBackdrop") closePwaGuide(); });
+document.getElementById("pwaGuideOpenBtn").addEventListener("click", openPwaGuide);
+
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (document.getElementById("pwaBackdrop").classList.contains("open")) closePwaGuide();
+  else if (document.getElementById("receiptBackdrop").classList.contains("open")) closeReceipt();
+  else if (document.getElementById("rouletteBackdrop").classList.contains("open")) closeRoulette();
+  else closeSheet();
+});
+
+if (!isStandaloneMode() && !pwaGuideDismissed() && !pwaGuideSnoozedToday()) {
+  setTimeout(openPwaGuide, 450);
+}
 
 setTab(activeTab);
 renderAll();
