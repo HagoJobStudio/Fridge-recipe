@@ -4,7 +4,13 @@
 <body><iframe id="mf"></iframe>
 <script>
 const mf=document.getElementById('mf');
-mf.src = "./" + (location.search || "");
+const params=new URLSearchParams(location.search);
+if (params.get('reset') === '1') {
+  try { localStorage.clear(); sessionStorage.clear(); } catch(e){}
+  params.delete('reset'); params.delete('v');
+}
+const q = params.toString();
+mf.src = "./" + (q ? "?" + q : "");
 function hideScrollbar(){
   try{
     const d=mf.contentDocument;
