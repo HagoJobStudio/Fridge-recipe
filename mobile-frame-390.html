@@ -10,7 +10,7 @@ if (params.get('reset') === '1') {
   params.delete('reset'); params.delete('v');
 }
 const q = params.toString();
-mf.src = "./" + (q ? "?" + q : "");
+mf.src = "./" + (q ? "?" + q + "&" : "?") + "_ts=" + Date.now();
 function hideScrollbar(){
   try{
     const d=mf.contentDocument;
