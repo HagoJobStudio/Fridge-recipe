@@ -551,6 +551,21 @@ button:focus-visible, input:focus-visible {
   overflow-wrap: anywhere;
 }
 .pick-cta { font-size: 12px; color: var(--ok); font-weight: 700; }
+.pick-item.pick-extra { display: none; }
+.pick-grid.expanded .pick-item.pick-extra { display: flex; }
+.pick-more {
+  margin-top: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--r-part);
+  border: 1px solid var(--line-soft);
+  background: var(--fill);
+  color: var(--quiet);
+  font-size: 13px;
+  font-weight: 700;
+}
+.pick-more[hidden] { display: none; }
 
 .site-foot {
   text-align: center;
@@ -767,6 +782,7 @@ button:focus-visible, input:focus-visible {
         <span class="card-cap">냉장고 단골 재료</span>
       </div>
       <div class="pick-grid" id="coupangPicks"></div>
+      <button class="pick-more" id="coupangPickMore" type="button" aria-expanded="false" hidden></button>
     </section>
   </div>
 
@@ -930,6 +946,211 @@ const COUPANG_LINKS = {
         name: "서울우유치즈 체다 슬라이스 치즈, 18g, 15개입, 2개",
         url: "https://link.coupang.com/a/jG045oRiI8",
         image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/259415041500391-da0fd4b8-7afc-4010-99ef-de388f557b3c.jpg"
+      }
+    ]
+  },
+  soy: {
+    label: "간장",
+    products: [
+      {
+        name: "새미네부엌 진간장, 450ml, 1개",
+        url: "https://link.coupang.com/a/jG2CvNMoDI",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/1025_amir_coupang_oct_80k/ab47/977c7fa5d9368ff1a208049383debdc779ac104e0057575c36618e8a955d.jpg"
+      }
+    ]
+  },
+  sesame: {
+    label: "참기름",
+    products: [
+      {
+        name: "옛간 참기름, 350ml, 1개",
+        url: "https://link.coupang.com/a/jG2Ijrpypg",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/vendor_inventory/42d5/ed569f195faa09065d5b1ad0498d0ef3aaa74ef4246df6113cbf2dc2a816.jpg"
+      }
+    ]
+  },
+  doenjang: {
+    label: "된장",
+    products: [
+      {
+        name: "해찬들 재래식 된장, 500g, 1개",
+        url: "https://link.coupang.com/a/jG2LGX8nEy",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/77249114212100-68ecb334-b91d-4352-987c-9f059537554c.jpg"
+      }
+    ]
+  },
+  gochujang: {
+    label: "고추장",
+    products: [
+      {
+        name: "청정원순창 100% 현미 태양초 찰고추장, 500g, 1개",
+        url: "https://link.coupang.com/a/jG2NHugE5k",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/30648394422368-399b24ec-052b-48b8-9ce0-3a15d2ecac52.jpg"
+      }
+    ]
+  },
+  garlic: {
+    label: "다진마늘",
+    products: [
+      {
+        name: "풀무원 다진마늘 용기, 260g, 1개",
+        url: "https://link.coupang.com/a/jG2RFAcPTg",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/281428185279344-f4de867a-0f69-465d-8f0e-547130703581.jpg"
+      }
+    ]
+  },
+  rice: {
+    label: "밥",
+    products: [
+      {
+        name: "오뚜기 흰밥, 200g, 24개",
+        url: "https://link.coupang.com/a/jG2Vbe8pOu",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/1333763388237770-281d558c-3a24-436d-95f7-b854b0b77b9a.jpg"
+      }
+    ]
+  },
+  kimchi: {
+    label: "김치",
+    products: [
+      {
+        name: "종가 본연의 깊은 맛 묵은지, 900g, 1개",
+        url: "https://link.coupang.com/a/jG2ZBi76ez",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/1025_amir_coupang_oct_80k/b334/e2a47eff48fd4294747eab30963bc5350c71d29aab74149d3d43d9069116.jpg"
+      }
+    ]
+  },
+  egg: {
+    label: "계란",
+    products: [
+      {
+        name: "곰곰 신선한 동물복지 유정란 30구, 1개",
+        url: "https://link.coupang.com/a/jG24ab0c8b",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/6515691013403-d31e15d1-e993-4487-9725-e8ba3e37561f.jpg"
+      }
+    ]
+  },
+  tofu: {
+    label: "두부",
+    products: [
+      {
+        name: "행복한콩 국산콩 100% 부침찌개 겸용 두부, 300g, 2개",
+        url: "https://link.coupang.com/a/jG27TWcy8i",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/rs_quotation_api/lhjta8aw/228de445b7754ba885641aef1c32138a.jpg"
+      }
+    ]
+  },
+  soft_tofu: {
+    label: "순두부",
+    products: [
+      {
+        name: "맑은물에 참 좋은 국산콩 100% 순두부, 400g, 2개",
+        url: "https://link.coupang.com/a/jG3aziGeey",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/19734846112420-7a5c51d7-c0bc-4176-9755-e5df30d435d0.jpg"
+      }
+    ]
+  },
+  fishcake: {
+    label: "어묵",
+    products: [
+      {
+        name: "삼호어묵 부산어묵 바른사각, 240g, 1개",
+        url: "https://link.coupang.com/a/jG3bYcgCvk",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/436082475443544-839312db-5f37-4bae-8044-8d417dd0c14c.jpg"
+      }
+    ]
+  },
+  pork: {
+    label: "돼지고기",
+    products: [
+      {
+        name: "파머스팩 한돈 앞다리 찌개용 (냉장), 300g, 1개",
+        url: "https://link.coupang.com/a/jG3fcZhvMa",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/rs_quotation_api/azzqk2m8/2049392655f04eaba874d859eac15ab0.jpg"
+      }
+    ]
+  },
+  onion: {
+    label: "양파",
+    products: [
+      {
+        name: "국내산 양파, 1kg(대), 1개",
+        url: "https://link.coupang.com/a/jG3lCPeHIq",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/2181774229270366-bdc80c70-69ea-439e-9002-236b438ad24a.jpg"
+      }
+    ]
+  },
+  green_onion: {
+    label: "대파",
+    products: [
+      {
+        name: "흙대파, 1kg, 1개",
+        url: "https://link.coupang.com/a/jG3nW1bbmm",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/4063320789843989-2f070b18-3886-4b8c-871b-2403227cfec9.jpg"
+      }
+    ]
+  },
+  potato: {
+    label: "감자",
+    products: [
+      {
+        name: "국내산 햇 감자, 1kg, 1개",
+        url: "https://link.coupang.com/a/jG3qNxpirQ",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/515743752899172-0f32c471-74b9-4e09-ad7d-b42b3474a4ca.jpg"
+      }
+    ]
+  },
+  carrot: {
+    label: "당근",
+    products: [
+      {
+        name: "국내산 흙당근, 2개입, 1개",
+        url: "https://link.coupang.com/a/jG3uRTWkj6",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/3930282810122010-73ac511e-4623-4dbb-9928-c40e68e5ecbf.jpg"
+      }
+    ]
+  },
+  zucchini: {
+    label: "애호박",
+    products: [
+      {
+        name: "국내산 애호박, 1개입, 1개",
+        url: "https://link.coupang.com/a/jG3xDYKnzE",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/438319943630087-5f42d558-1a49-4634-8dcc-cfe7ba66a482.jpg"
+      }
+    ]
+  },
+  beansprout: {
+    label: "콩나물",
+    products: [
+      {
+        name: "무농약 인증 맑은물에 참좋은 국산콩나물, 500g, 1개",
+        url: "https://link.coupang.com/a/jG3zpGNja0",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/1459322731933927-d023f308-bd49-4105-8238-301b32384c4e.jpg"
+      }
+    ]
+  },
+  mushroom: {
+    label: "버섯",
+    products: [
+      {
+        name: "국내산 친환경 느타리버섯, 200g, 1개",
+        url: "https://link.coupang.com/a/jG3ASOJT7A",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/671552929137457-2b8c0d22-203e-46e2-a754-8b0f80f16415.jpg"
+      },
+      {
+        name: "친환경 국내산 팽이버섯, 300g(150gx2개입), 1개",
+        url: "https://link.coupang.com/a/jG3CsaAjZs",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/1053590534676745-37ef4d09-b0ed-490c-a9f7-47031b6159a5.jpg"
+      },
+      {
+        name: "친환경 새송이버섯, 400g, 1개",
+        url: "https://link.coupang.com/a/jG3D7GuOWa",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/162903088821133-741aa4ff-9cab-43c5-91bd-df55578650c5.jpg"
+      },
+      {
+        name: "국내산 표고버섯, 100g, 1개",
+        url: "https://link.coupang.com/a/jG3FUG4FOu",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/499778259500739-470a539c-0e2f-4297-874d-516569579325.png"
       }
     ]
   }
@@ -1164,35 +1385,51 @@ function renderRecipes(computed) {
   });
 }
 
+let pickExpanded = false;
+const PICK_PREVIEW_COUNT = 6;
+
 function renderPicks() {
   const grid = document.getElementById("coupangPicks");
+  const more = document.getElementById("coupangPickMore");
   if (!grid) return;
   grid.innerHTML = "";
-  Object.entries(COUPANG_LINKS).forEach(([, info]) => {
-    (info.products || []).forEach(product => {
-      const a = document.createElement("a");
-      a.className = "pick-item";
-      a.href = product.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer sponsored";
-      a.appendChild(createProductImg(product));
 
-      const body = document.createElement("div");
-      body.className = "pick-body";
-      const badge = document.createElement("span");
-      badge.className = "pick-badge";
-      badge.textContent = info.label;
-      const name = document.createElement("span");
-      name.className = "pick-name";
-      name.textContent = product.name;
-      const cta = document.createElement("span");
-      cta.className = "pick-cta";
-      cta.textContent = "쿠팡에서 보기";
-      body.append(badge, name, cta);
-      a.appendChild(body);
-      grid.appendChild(a);
-    });
+  const entries = [];
+  Object.entries(COUPANG_LINKS).forEach(([, info]) => {
+    (info.products || []).forEach(product => entries.push({ label: info.label, product }));
   });
+
+  entries.forEach(({ label, product }, index) => {
+    const a = document.createElement("a");
+    a.className = "pick-item" + (index >= PICK_PREVIEW_COUNT ? " pick-extra" : "");
+    a.href = product.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer sponsored";
+    a.appendChild(createProductImg(product));
+
+    const body = document.createElement("div");
+    body.className = "pick-body";
+    const badge = document.createElement("span");
+    badge.className = "pick-badge";
+    badge.textContent = label;
+    const name = document.createElement("span");
+    name.className = "pick-name";
+    name.textContent = product.name;
+    const cta = document.createElement("span");
+    cta.className = "pick-cta";
+    cta.textContent = "쿠팡에서 보기";
+    body.append(badge, name, cta);
+    a.appendChild(body);
+    grid.appendChild(a);
+  });
+
+  const hasExtra = entries.length > PICK_PREVIEW_COUNT;
+  grid.classList.toggle("expanded", pickExpanded);
+  if (more) {
+    more.hidden = !hasExtra;
+    more.textContent = pickExpanded ? "접기" : `전체 ${entries.length}개 보기`;
+    more.setAttribute("aria-expanded", String(pickExpanded));
+  }
 }
 
 function renderCart() {
@@ -1383,6 +1620,10 @@ document.getElementById("resetIngBtn").addEventListener("click", () => {
   readCustomList().forEach(it => localStorage.removeItem(KEY_PREFIX_ING + it.id));
   localStorage.removeItem(KEY_CUSTOM_LIST);
   renderAll();
+});
+document.getElementById("coupangPickMore").addEventListener("click", () => {
+  pickExpanded = !pickExpanded;
+  renderPicks();
 });
 document.getElementById("clearCartDoneBtn").addEventListener("click", () => {
   getCartItems().filter(x => x.done).forEach(x => removeFromCart(x.id));
