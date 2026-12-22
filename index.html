@@ -976,6 +976,67 @@ button:focus-visible, input:focus-visible {
 .pwa-install-btn[hidden] { display: none; }
 .pwa-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .pwa-actions button { min-height: 44px; border-radius: 14px; }
+
+/* 절약 기준 설정 */
+.savings-note-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.savings-note-row .savings-note { flex: 1; min-width: 0; }
+.settings-sheet { gap: 14px; }
+.settings-desc { margin: 0; font-size: 13px; color: var(--quiet); line-height: 1.45; }
+.settings-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--fill);
+  border-radius: var(--r-part);
+  padding: 6px 12px 6px 14px;
+  min-height: 52px;
+}
+.settings-field label { font-size: 13.5px; font-weight: 600; color: var(--text); line-height: 1.3; }
+.settings-field .field {
+  width: 124px;
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 10px;
+  text-align: right;
+  background: var(--card);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.settings-field .field::-webkit-outer-spin-button,
+.settings-field .field::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.settings-preview {
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  border-radius: var(--r-part);
+  padding: 12px 14px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.settings-preview span { font-size: 13px; font-weight: 600; color: var(--hero-sub); }
+.settings-preview strong { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.settings-warn { font-size: 12.5px; font-weight: 600; color: var(--bad); line-height: 1.4; }
+.settings-warn:empty { display: none; }
+.settings-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
+.settings-actions button { min-height: 46px; border-radius: 14px; }
+.settings-hint { margin: 0; font-size: 12px; color: var(--faint); line-height: 1.45; }
+
+/* 기본 양념 기준 안내 */
+.pantry-line { margin: -4px 0 0; font-size: 12px; color: var(--faint); line-height: 1.45; }
+
+/* 정산서 공유 링크 */
+.share-row { display: flex; flex-direction: column; gap: 6px; }
+.share-url-row { display: flex; gap: 6px; }
+.share-url-row .field { font-size: 12px; min-height: 40px; padding: 0 10px; }
+.share-url-row .btn-soft { min-height: 40px; }
 </style>
 </head>
 <body>
@@ -1049,7 +1110,10 @@ button:focus-visible, input:focus-visible {
       </div>
     </div>
     <div class="savings-msg" id="savingsMsg" aria-live="polite">오늘 첫 끼 해 먹고 기록해 보세요</div>
-    <div class="savings-note">배달·외식 1끼 10,000원 절약 기준 · 이번 달 기록으로 칭호가 올라가요 (개인 기기 저장)</div>
+    <div class="savings-note-row">
+      <div class="savings-note" id="savingsNote">배달·외식 15,000원 − 집밥 4,000원 기준 · 1끼 예상 절약 11,000원 (추정) · 이번 달 기록으로 칭호가 올라가요 (개인 기기 저장)</div>
+      <button type="button" class="savings-btn" id="savingsSettingsBtn">절약 기준 설정</button>
+    </div>
     <button type="button" class="receipt-btn" id="openReceiptBtn">🧾 정산서 저장</button>
   </section>
 
@@ -1066,6 +1130,7 @@ button:focus-visible, input:focus-visible {
         <h2 class="card-title">내 냉장고 재료</h2>
         <button class="card-cap" id="resetIngBtn" style="min-height:44px;padding:0 6px;">기본값 복원</button>
       </div>
+      <p class="pantry-line">물 · 소금 · 설탕 · 식용유 · 후추 · 고춧가루 · 깨는 기본 양념으로 갖고 있다고 가정해요.</p>
       <div class="add-row">
         <input id="customIngInput" class="field" type="text" placeholder="재료 직접 추가 (예: 브로콜리, 명란)" maxlength="20">
         <button id="addIngBtn" class="btn-primary">
@@ -1097,8 +1162,8 @@ button:focus-visible, input:focus-visible {
         <h2 class="card-title">부족한 재료 장보기</h2>
         <button class="card-cap" id="clearCartDoneBtn" style="min-height:44px;padding:0 6px;">완료 비우기</button>
       </div>
-      <div id="cartList"></div>
       <div class="disclosure" id="cartDisclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+      <div id="cartList"></div>
     </section>
 
     <section class="card" aria-labelledby="coupangPickTitle">
@@ -1106,6 +1171,7 @@ button:focus-visible, input:focus-visible {
         <h2 class="card-title" id="coupangPickTitle">쿠팡 파트너스 추천 쟁여템</h2>
         <span class="card-cap">냉장고 단골 재료</span>
       </div>
+      <div class="disclosure" id="coupangPicksDisclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
       <div class="pick-grid" id="coupangPicks"></div>
       <button class="pick-more" id="coupangPickMore" type="button" aria-expanded="false" hidden></button>
     </section>
@@ -1140,6 +1206,7 @@ button:focus-visible, input:focus-visible {
 
     <div id="sheetMissingWrap" style="display:flex;flex-direction:column;gap:8px;">
       <div class="cat-label">부족한 재료</div>
+      <div class="disclosure" id="sheetDisclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
       <div id="sheetMissingList" style="display:flex;flex-direction:column;gap:8px;"></div>
     </div>
 
@@ -1151,6 +1218,7 @@ button:focus-visible, input:focus-visible {
     <div style="display:flex;flex-direction:column;gap:8px;">
       <div class="cat-label">간단 조리법</div>
       <div class="step-list" id="sheetSteps"></div>
+      <p class="pantry-line">물 · 소금 · 설탕 · 식용유 · 후추 · 고춧가루 · 깨는 기본 양념으로 갖고 있다고 가정해요.</p>
     </div>
   </div>
 </div>
@@ -1194,6 +1262,50 @@ button:focus-visible, input:focus-visible {
     <img class="receipt-img" id="receiptImg" alt="배달참기 정산서 이미지">
     <a class="btn-primary receipt-download" id="receiptDownload" download="baedal-chamgi-receipt.png" href="#">⬇️ 이미지 저장</a>
     <p class="cook-note">휴대폰에서는 이미지를 길게 눌러 사진에 저장할 수도 있어요.</p>
+    <div class="share-row">
+      <div class="cat-label">정산서 공유 링크</div>
+      <div class="share-url-row">
+        <input class="field" id="receiptShareUrl" type="text" readonly aria-label="정산서 공유 링크">
+        <button type="button" class="btn-soft" id="receiptShareCopyBtn">복사</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="savingsSettingsBackdrop" role="dialog" aria-modal="true" aria-labelledby="savingsSettingsTitle">
+  <div class="sheet settings-sheet">
+    <div class="sheet-head">
+      <div>
+        <h2 class="sheet-title" id="savingsSettingsTitle">절약 기준 설정</h2>
+        <div class="card-cap" style="margin-top:4px;">1끼 배달을 참았을 때 아낀 금액을 정해요</div>
+      </div>
+      <button class="close-btn" id="savingsSettingsCloseBtn" aria-label="닫기">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <p class="settings-desc">평균 배달·외식 금액에서 예상 집밥 비용을 뺀 차액으로 계산해요. 1끼 예상 절약 금액은 직접 입력해 바꿀 수도 있어요.</p>
+    <div class="settings-field">
+      <label for="settingsDeliveryInput">평균 배달·외식 금액</label>
+      <input class="field" id="settingsDeliveryInput" type="number" inputmode="numeric" min="0" max="1000000" step="500" value="15000">
+    </div>
+    <div class="settings-field">
+      <label for="settingsHomeInput">예상 집밥 비용</label>
+      <input class="field" id="settingsHomeInput" type="number" inputmode="numeric" min="0" max="1000000" step="500" value="4000">
+    </div>
+    <div class="settings-field">
+      <label for="settingsSavingInput">1끼 예상 절약 금액</label>
+      <input class="field" id="settingsSavingInput" type="number" inputmode="numeric" min="0" max="1000000" step="500" value="11000">
+    </div>
+    <div class="settings-preview">
+      <span>1끼 예상 절약액</span>
+      <strong id="settingsPreview">11,000원</strong>
+    </div>
+    <div class="settings-warn" id="settingsWarn" aria-live="polite"></div>
+    <p class="settings-hint">기준을 바꿔도 이미 기록된 식사 금액은 그대로 유지되고, 새로 기록하는 끼니부터 새 기준이 적용돼요. 모든 금액은 추정치예요.</p>
+    <div class="settings-actions">
+      <button type="button" class="btn-soft" id="settingsCancelBtn">취소</button>
+      <button type="button" class="btn-primary" id="settingsSaveBtn">저장</button>
+    </div>
   </div>
 </div>
 
@@ -1284,10 +1396,10 @@ const RECIPES = [
   { id: "potato-stir", name: "감자채볶음", time: 15, level: "쉬움", desc: "전분 뺀 감자채를 아삭하게 볶아내는 기본 밑반찬.", ings: ["potato", "onion", "carrot", "garlic", "sesame"], steps: ["감자를 얇게 채 썰어 찬물에 5분 담가 전분을 뺀다.", "팬에 다진마늘과 감자채, 양파, 당근을 넣고 소금 간하며 볶는다.", "투명하게 익으면 참기름을 한 방울 둘러 마무리한다."] },
   { id: "fishcake-stir", name: "어묵볶음", time: 10, level: "초간단", desc: "일주일 반찬 걱정 줄여 주는 단짠 어묵볶음.", ings: ["fishcake", "onion", "carrot", "soy", "garlic", "sesame"], steps: ["어묵을 먹기 좋게 썰고 끓는 물에 한 번 데쳐 기름을 뺀다.", "간장·설탕·다진마늘 소스를 넣고 양파·당근과 함께 볶는다.", "불을 끄고 참기름을 살짝 섞어 낸다."] },
   { id: "green-onion-noodle", name: "파기름 간장 비빔면", time: 12, level: "초간단", desc: "향긋한 파기름과 간장, 계란으로 뚝딱 만드는 야식.", ings: ["noodle", "green_onion", "soy", "sesame", "egg"], steps: ["면을 삶아 찬물에 살짝 헹구거나 그대로 물기를 뺀다.", "팬에 대파를 볶아 향을 낸 뒤 간장과 참기름을 섞어 소스를 만든다.", "면을 소스에 비비고 반숙 계란후라이를 올린다."] },
-  { id: "beansprout-soup", name: "콩나물국", time: 15, level: "초간단", desc: "속 편하고 시원하게 끓여내는 깔끔한 아침 국물.", ings: ["beansprout", "green_onion", "garlic", "rice"], steps: ["깨끗이 씻은 콩나물에 물을 붓고 다진마늘을 넣어 끓인다.", "끓어오르면 중불로 5분간 더 끓여 비린내를 날린다.", "국간장이나 소금으로 간하고 대파를 넣어 밥과 곁들인다."] },
+  { id: "beansprout-soup", name: "콩나물국", time: 15, level: "초간단", desc: "속 편하고 시원하게 끓여내는 깔끔한 아침 국물.", ings: ["beansprout", "green_onion", "garlic", "rice", "soy"], steps: ["깨끗이 씻은 콩나물에 물을 붓고 다진마늘을 넣어 끓인다.", "끓어오르면 중불로 5분간 더 끓여 비린내를 날린다.", "국간장이나 소금으로 간하고 대파를 넣어 밥과 곁들인다."] },
   { id: "cheese-kimchi-egg", name: "치즈 김치 계란밥", time: 10, level: "초간단", desc: "남은 김치와 밥, 치즈만 있으면 프라이팬 하나로 완성.", ings: ["kimchi", "rice", "cheese", "butter", "egg"], steps: ["팬에 버터를 녹이고 김치와 밥을 볶는다.", "한쪽으로 밀고 계란을 익힌 뒤 치즈를 올려 뚜껑을 덮는다.", "치즈가 녹으면 따뜻할 때 바로 퍼 담는다."] },
   { id: "airfryer-garlic-potato", name: "에어프라이어 마늘감자구이", time: 20, level: "초간단", desc: "감자와 다진마늘, 버터만 넣고 에어프라이어에 돌리면 끝나는 겉바속촉 구이.", tags: ["airfryer"], ings: ["potato", "garlic", "butter"], steps: ["감자를 한입 크기로 깍둑썰기 해 찬물에 5분 담가 전분을 뺀 뒤 물기를 닦는다.", "볼에 감자, 다진마늘 1큰술, 녹인 버터 1큰술, 소금·후추를 넣고 골고루 버무린다.", "에어프라이어 바스켓에 겹치지 않게 펼쳐 180°C에서 15~20분, 중간에 한 번 흔들어 익힌다.", "노릇하게 익으면 후추를 살짝 뿌려 뜨거울 때 낸다."] },
-  { id: "airfryer-spam-potato", name: "에어프라이어 스팸 감자큐브", time: 18, level: "초간단", desc: "짭짤한 스팸과 고소한 감자를 한 번에 구워내는 술안주·반찬.", tags: ["airfryer"], ings: ["spam", "potato", "butter"], steps: ["감자와 스팸을 같은 크기의 깍둑썰기로 썬다.", "감자는 전자레인지에 3~4분 돌려 속을 살짝 익혀 둔다.", "녹인 버터에 감자와 스팸을 버무려 에어프라이어에 겹치지 않게 펼친다.", "180°C에서 12~15분, 중간에 한 번 흔들어 뒤집고 케첩을 곁들여 낸다."] },
+  { id: "airfryer-spam-potato", name: "에어프라이어 스팸 감자큐브", time: 18, level: "초간단", desc: "짭짤한 스팸과 고소한 감자를 한 번에 구워내는 술안주·반찬.", tags: ["airfryer"], ings: ["spam", "potato", "butter"], steps: ["감자와 스팸을 같은 크기의 깍둑썰기로 썬다.", "감자는 전자레인지에 3~4분 돌려 속을 살짝 익혀 둔다.", "녹인 버터에 감자와 스팸을 버무려 에어프라이어에 겹치지 않게 펼친다.", "180°C에서 12~15분, 중간에 한 번 흔들어 뒤집고 케첩이 있으면 곁들여 낸다."] },
   { id: "airfryer-mushroom-cheese", name: "에어프라이어 버섯 치즈구이", time: 12, level: "초간단", desc: "버섯에 버터와 치즈를 올려 에어프라이어로 녹여내는 고소한 구이.", tags: ["airfryer"], ings: ["mushroom", "cheese", "butter"], steps: ["버섯은 밑동을 다듬어 먹기 좋게 찢거나 슬라이스한다.", "에어프라이어 용기에 버섯을 깔고 버터를 조각내어 올린다.", "치즈를 넉넉히 덮고 180°C에서 8~10분, 치즈가 노릇하게 녹으면 꺼낸다.", "후추를 살짝 뿌려 뜨거울 때 먹는다."] },
   { id: "airfryer-kimchi-tofu-gratin", name: "에어프라이어 김치 치즈 두부그라탕", time: 15, level: "쉬움", desc: "김치와 두부 위에 치즈를 올려 에어프라이어로 구워내는 든든한 그라탕.", tags: ["airfryer"], ings: ["kimchi", "tofu", "cheese"], steps: ["두부는 물기를 빼고 한입 크기로 썰어 에어프라이어 용기에 담는다.", "잘게 썬 김치를 고루 올리고 그 위에 치즈를 넉넉히 덮는다.", "180°C에서 10~12분, 치즈가 녹아 노릇해지면 꺼낸다.", "후추를 살짝 뿌려 뜨거울 때 숟가락으로 떠 먹는다."] },
   { id: "airfryer-soy-pork-green-onion", name: "에어프라이어 간장 대파 돼지고기구이", time: 18, level: "쉬움", desc: "밑간한 돼지고기를 대파·마늘과 함께 에어프라이어에 구워내는 밥도둑.", tags: ["airfryer"], ings: ["pork", "green_onion", "soy", "garlic"], steps: ["돼지고기는 한입 크기로 썰어 간장 1큰술, 다진마늘, 후추로 10분 재운다.", "대파를 큼직하게 어슷썰어 에어프라이어 용기에 고기와 함께 펼친다.", "180°C에서 12~15분, 중간에 한 번 뒤집어 속까지 고루 익힌다.", "후추를 살짝 뿌려 밥 위에 올려 낸다."] },
@@ -1587,7 +1699,7 @@ function createProductImg(product) {
 }
 
 // 공통 상품 행: 44px 썸네일 + 실제 상품명(2줄 말줄임) + 쿠팡에서 보기 링크
-function createProductRow(product) {
+function createProductRow(product, location, ingredientId) {
   const row = document.createElement("div");
   row.className = "product-row";
   row.appendChild(createProductImg(product));
@@ -1603,6 +1715,7 @@ function createProductRow(product) {
   a.target = "_blank";
   a.rel = "noopener noreferrer sponsored";
   a.textContent = "쿠팡에서 보기";
+  a.addEventListener("click", () => trackCoupangClick(location || "shopping_list", product, ingredientId));
   row.appendChild(a);
 
   return row;
@@ -1748,8 +1861,11 @@ function renderIngredients() {
       btn.setAttribute("aria-pressed", active ? "true" : "false");
       btn.textContent = item.label;
       btn.addEventListener("click", () => {
-        setIngredient(item.id, !active);
+        const next = !active;
+        setIngredient(item.id, next);
         renderAll();
+        trackEvent("ingredient_toggle", { ingredient_id: item.id, ingredient_label: item.label, selected: next });
+        recordIngredientToggleForPwa();
       });
       row.appendChild(btn);
     });
@@ -1819,16 +1935,17 @@ function renderPicks() {
   grid.innerHTML = "";
 
   const entries = [];
-  Object.entries(COUPANG_LINKS).forEach(([, info]) => {
-    (info.products || []).forEach(product => entries.push({ label: info.label, product }));
+  Object.entries(COUPANG_LINKS).forEach(([id, info]) => {
+    (info.products || []).forEach(product => entries.push({ id, label: info.label, product }));
   });
 
-  entries.forEach(({ label, product }, index) => {
+  entries.forEach(({ id, label, product }, index) => {
     const a = document.createElement("a");
     a.className = "pick-item" + (index >= PICK_PREVIEW_COUNT ? " pick-extra" : "");
     a.href = product.url;
     a.target = "_blank";
     a.rel = "noopener noreferrer sponsored";
+    a.addEventListener("click", () => trackCoupangClick("stock_recommendation", product, id));
     a.appendChild(createProductImg(product));
 
     const body = document.createElement("div");
@@ -1912,7 +2029,7 @@ function renderCart() {
     if (products.length) {
       const sub = document.createElement("div");
       sub.className = "cart-products";
-      products.forEach(p => sub.appendChild(createProductRow(p)));
+      products.forEach(p => sub.appendChild(createProductRow(p, "shopping_list", item.id)));
       itemWrap.appendChild(sub);
     }
 
@@ -1921,7 +2038,12 @@ function renderCart() {
 }
 
 const SAVINGS_KEY = "fridge_savings_v1";
-const SAVINGS_PER_MEAL = 10000;
+const SAVINGS_SETTINGS_KEY = "fridge_savings_settings_v1";
+// amount 필드가 없는 예전 기록은 저장 당시 기준(10,000원)을 유지한다.
+const LEGACY_SAVINGS_PER_MEAL = 10000;
+const DEFAULT_SAVINGS_DELIVERY = 15000;
+const DEFAULT_SAVINGS_HOME = 4000;
+const MAX_SETTING_WON = 1000000;
 const COOK_FEEDBACK_MS = 1600;
 
 function localDateParts(d = new Date()) {
@@ -1931,13 +2053,64 @@ function localDateParts(d = new Date()) {
   return { date: `${y}-${m}-${day}`, month: `${y}-${m}` };
 }
 
+function sanitizeWon(value, fallback) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n < 0 || n > MAX_SETTING_WON) return fallback;
+  return Math.round(n);
+}
+
+// 1끼 절약 기준 설정: { delivery, home, saving }
+// saving이 delivery - home과 다르면 직접 입력 기준으로 본다.
+function readSavingsSettings() {
+  const fallback = {
+    delivery: DEFAULT_SAVINGS_DELIVERY,
+    home: DEFAULT_SAVINGS_HOME,
+    saving: DEFAULT_SAVINGS_DELIVERY - DEFAULT_SAVINGS_HOME,
+    manual: false
+  };
+  try {
+    const raw = localStorage.getItem(SAVINGS_SETTINGS_KEY);
+    if (!raw) return fallback;
+    const obj = JSON.parse(raw);
+    if (!obj || typeof obj !== "object") return fallback;
+    const delivery = sanitizeWon(obj.delivery, DEFAULT_SAVINGS_DELIVERY);
+    const home = sanitizeWon(obj.home, DEFAULT_SAVINGS_HOME);
+    const diff = Math.max(0, delivery - home);
+    const saving = sanitizeWon(obj.saving, diff);
+    return { delivery, home, saving, manual: saving !== diff };
+  } catch {
+    return fallback;
+  }
+}
+
+function writeSavingsSettings(settings) {
+  try { localStorage.setItem(SAVINGS_SETTINGS_KEY, JSON.stringify(settings)); } catch {}
+}
+
+function currentSavingAmount() {
+  return readSavingsSettings().saving;
+}
+
+function describeSavingsBasis(s = readSavingsSettings()) {
+  const money = n => n.toLocaleString("ko-KR");
+  if (s.manual) return `직접 입력한 1끼 절약 ${money(s.saving)}원 기준 (추정)`;
+  return `배달·외식 ${money(s.delivery)}원 − 집밥 ${money(s.home)}원 기준 · 1끼 예상 절약 ${money(s.saving)}원 (추정)`;
+}
+
+// 기록 시점에 저장된 금액을 그대로 쓴다. amount가 없는 예전 기록만 레거시 기준(10,000원)을 적용.
+function savingsEntryAmount(entry) {
+  return entry && typeof entry.amount === "number" && Number.isFinite(entry.amount)
+    ? entry.amount
+    : LEGACY_SAVINGS_PER_MEAL;
+}
+
 function readSavings() {
   try {
     const raw = localStorage.getItem(SAVINGS_KEY);
     if (!raw) return [];
     const arr = JSON.parse(raw);
     if (!Array.isArray(arr)) return [];
-    return arr.filter(x => x && typeof x.amount === "number" && typeof x.month === "string");
+    return arr.filter(x => x && typeof x.month === "string");
   } catch {
     return [];
   }
@@ -1950,7 +2123,7 @@ function writeSavings(list) {
 function addSavingsEntry(recipeId) {
   const { date, month } = localDateParts();
   const list = readSavings();
-  list.push({ date, month, recipeId, amount: SAVINGS_PER_MEAL });
+  list.push({ date, month, recipeId, amount: currentSavingAmount() });
   writeSavings(list);
   renderSavings();
 }
@@ -2011,10 +2184,13 @@ function renderSavings() {
   const list = readSavings();
   const monthList = list.filter(x => x.month === month);
   const count = monthList.length;
-  const total = monthList.reduce((sum, x) => sum + x.amount, 0);
+  const total = monthList.reduce((sum, x) => sum + savingsEntryAmount(x), 0);
+  const settings = readSavingsSettings();
   document.getElementById("savingsAmount").textContent = `${total.toLocaleString("ko-KR")}원`;
   document.getElementById("savingsCount").textContent = `${count}끼`;
   document.getElementById("savingsMsg").textContent = savingsMessage(total);
+  const noteEl = document.getElementById("savingsNote");
+  if (noteEl) noteEl.textContent = `${describeSavingsBasis(settings)} · 이번 달 기록으로 칭호가 올라가요 (개인 기기 저장)`;
   document.getElementById("savingsUndoBtn").disabled = count === 0;
   document.getElementById("savingsResetBtn").disabled = list.length === 0;
 
@@ -2027,6 +2203,7 @@ function renderSavings() {
   document.getElementById("levelNext").textContent = `다음 칭호까지 ${lv.next - count}끼`;
 }
 
+let sheetViewTrackedId = null;
 function openSheet(recipeId) {
   const r = computeRecipes().find(x => x.id === recipeId);
   if (!r) return;
@@ -2034,7 +2211,11 @@ function openSheet(recipeId) {
 
   document.getElementById("sheetTitle").textContent = r.name;
   document.getElementById("sheetMeta").textContent = `${r.time}분 · ${r.level} · 보유 ${r.have.length}/${r.ings.length}`;
-  const cookBtnText = `오늘 이걸로 배달 참기 (+${SAVINGS_PER_MEAL.toLocaleString("ko-KR")}원)`;
+  const cookBtnText = `오늘 이걸로 배달 참기 (+${currentSavingAmount().toLocaleString("ko-KR")}원)`;
+  if (sheetViewTrackedId !== r.id) {
+    sheetViewTrackedId = r.id;
+    trackEvent("recipe_view", { recipe_id: r.id, recipe_name: r.name, ready: r.missing.length === 0 });
+  }
 
   const sheetBadges = document.getElementById("sheetBadges");
   sheetBadges.innerHTML = "";
@@ -2086,7 +2267,7 @@ function openSheet(recipeId) {
     if (products.length) {
       const sub = document.createElement("div");
       sub.className = "missing-products";
-      products.forEach(p => sub.appendChild(createProductRow(p)));
+      products.forEach(p => sub.appendChild(createProductRow(p, "recipe_detail", id)));
       card.appendChild(sub);
     }
 
@@ -2116,7 +2297,7 @@ function openSheet(recipeId) {
   document.getElementById("sheetBackdrop").classList.add("open");
 }
 
-function closeSheet() { document.getElementById("sheetBackdrop").classList.remove("open"); }
+function closeSheet() { document.getElementById("sheetBackdrop").classList.remove("open"); sheetViewTrackedId = null; }
 
 function renderAll() {
   const computed = computeRecipes();
@@ -2181,14 +2362,18 @@ let cookFeedbackTimer = null;
 document.getElementById("sheetCookBtn").addEventListener("click", function () {
   const recipeId = this.dataset.recipeId;
   if (!recipeId) return;
+  const amount = currentSavingAmount();
   addSavingsEntry(recipeId);
+  const recipe = RECIPES.find(r => r.id === recipeId);
+  trackEvent("meal_complete", { recipe_id: recipeId, recipe_name: recipe ? recipe.name : recipeId, amount });
+  maybeAutoShowPwaGuide("meal_complete");
   this.classList.add("done");
-  this.textContent = `기록 완료! 이번 달 식비 +${SAVINGS_PER_MEAL.toLocaleString("ko-KR")}원`;
+  this.textContent = `기록 완료! 이번 달 식비 +${amount.toLocaleString("ko-KR")}원`;
   clearTimeout(cookFeedbackTimer);
   const btn = this;
   cookFeedbackTimer = setTimeout(() => {
     btn.classList.remove("done");
-    btn.textContent = `오늘 이걸로 배달 참기 (+${SAVINGS_PER_MEAL.toLocaleString("ko-KR")}원)`;
+    btn.textContent = `오늘 이걸로 배달 참기 (+${currentSavingAmount().toLocaleString("ko-KR")}원)`;
   }, COOK_FEEDBACK_MS);
 });
 document.getElementById("savingsUndoBtn").addEventListener("click", undoLastSavings);
@@ -2229,6 +2414,7 @@ function rollRoulette() {
   const showFinal = () => {
     nameEl.classList.remove("rolling");
     nameEl.textContent = pick.name;
+    trackEvent("random_recipe", { recipe_id: pick.id, recipe_name: pick.name, is_ready: isReady });
     metaEl.textContent = `${pick.time}분 · ${pick.level} · 보유 ${pick.have.length}/${pick.ings.length}`;
     statusEl.textContent = isReady
       ? "지금 있는 재료로 바로 만들 수 있는 메뉴 중에서 골랐어요! 🎉"
@@ -2312,7 +2498,8 @@ function drawReceiptCanvas() {
   const { month } = localDateParts(now);
   const monthList = readSavings().filter(x => x.month === month);
   const count = monthList.length;
-  const total = monthList.reduce((sum, x) => sum + x.amount, 0);
+  const total = monthList.reduce((sum, x) => sum + savingsEntryAmount(x), 0);
+  const settings = readSavingsSettings();
   const lv = levelInfoFor(count);
   const recipeNames = new Map(RECIPES.map(r => [r.id, r.name]));
   const recent = [];
@@ -2321,6 +2508,10 @@ function drawReceiptCanvas() {
     if (nm && !recent.includes(nm)) recent.push(nm);
   }
   const money = total.toLocaleString("ko-KR");
+  const savingText = settings.saving.toLocaleString("ko-KR");
+  const basisText = settings.manual
+    ? "직접 입력한 절약 기준 (추정)"
+    : `배달·외식 ${settings.delivery.toLocaleString("ko-KR")}원 − 집밥 ${settings.home.toLocaleString("ko-KR")}원 기준 (추정)`;
 
   const W = 1080, H = 1350;
   const c = document.createElement("canvas");
@@ -2394,11 +2585,11 @@ function drawReceiptCanvas() {
     ctx.fillText(value, 948, y, 500);
   };
   row("배달 참은 횟수", `${count}끼`, 500, 54);
-  row("1끼 절약 기준", "10,000원", 580, 48);
+  row("1끼 예상 절약", `${savingText}원`, 580, 48);
   ctx.textAlign = "right";
   ctx.fillStyle = FAINT;
-  setFont(500, 28);
-  ctx.fillText("(배달·외식 차액 추정)", 948, 628, 500);
+  setFont(500, 26);
+  ctx.fillText(basisText, 948, 628, 660);
 
   dashed(676);
 
@@ -2413,7 +2604,7 @@ function drawReceiptCanvas() {
   ctx.textAlign = "center";
   ctx.fillStyle = GREEN;
   setFont(700, 40);
-  ctx.fillText("총 아낀 식비", 540, 786);
+  ctx.fillText("총 아낀 식비 (추정)", 540, 786);
   ctx.fillStyle = GREEN;
   setFont(800, money.length > 8 ? 92 : 118);
   ctx.fillText(`${money}원`, 540, 910, 780);
@@ -2476,6 +2667,8 @@ async function openReceipt() {
     const url = drawReceiptCanvas().toDataURL("image/png");
     document.getElementById("receiptImg").src = url;
     document.getElementById("receiptDownload").href = url;
+    const shareInput = document.getElementById("receiptShareUrl");
+    if (shareInput) shareInput.value = buildReceiptShareUrl();
     document.getElementById("receiptBackdrop").classList.add("open");
   } catch (err) {
     console.error("정산서 생성 실패", err);
@@ -2485,10 +2678,199 @@ function closeReceipt() { document.getElementById("receiptBackdrop").classList.r
 document.getElementById("openReceiptBtn").addEventListener("click", openReceipt);
 document.getElementById("receiptCloseBtn").addEventListener("click", closeReceipt);
 document.getElementById("receiptBackdrop").addEventListener("click", e => { if (e.target.id === "receiptBackdrop") closeReceipt(); });
+document.getElementById("receiptDownload").addEventListener("click", () => {
+  const { month } = localDateParts();
+  const monthList = readSavings().filter(x => x.month === month);
+  const total = monthList.reduce((sum, x) => sum + savingsEntryAmount(x), 0);
+  const params = { meal_count: monthList.length, total_amount: total };
+  const utm = readStoredUtm();
+  UTM_FIELDS.forEach(k => { if (utm[k]) params[k] = utm[k]; });
+  trackEvent("receipt_save", params);
+});
+document.getElementById("receiptShareCopyBtn").addEventListener("click", async () => {
+  const input = document.getElementById("receiptShareUrl");
+  const btn = document.getElementById("receiptShareCopyBtn");
+  const url = input.value || buildReceiptShareUrl();
+  input.value = url;
+  let copied = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(url);
+      copied = true;
+    }
+  } catch {}
+  if (!copied) {
+    try {
+      input.focus();
+      input.select();
+      input.setSelectionRange(0, input.value.length);
+      copied = document.execCommand("copy");
+    } catch { copied = false; }
+  }
+  btn.textContent = copied ? "복사됨!" : "길게 눌러 복사";
+  setTimeout(() => { btn.textContent = "복사"; }, 1600);
+});
+
+/* ── 절약 기준 설정 시트 ───────────────────────── */
+const savingsSettingsBackdrop = document.getElementById("savingsSettingsBackdrop");
+const settingsDeliveryInput = document.getElementById("settingsDeliveryInput");
+const settingsHomeInput = document.getElementById("settingsHomeInput");
+const settingsSavingInput = document.getElementById("settingsSavingInput");
+const settingsPreviewEl = document.getElementById("settingsPreview");
+const settingsWarnEl = document.getElementById("settingsWarn");
+let settingsManualSaving = false;
+
+function parseWonInput(el) {
+  const raw = String(el.value ?? "").trim();
+  if (!raw) return null;
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n < 0 || n > MAX_SETTING_WON) return null;
+  return Math.round(n);
+}
+
+function updateSettingsPreview() {
+  const d = parseWonInput(settingsDeliveryInput);
+  const h = parseWonInput(settingsHomeInput);
+  const s = parseWonInput(settingsSavingInput);
+  let warn = "";
+  if (d === null || h === null) warn = "금액을 0 ~ 1,000,000원 사이 숫자로 입력해 주세요.";
+  else if (s === null) warn = "1끼 예상 절약 금액을 0 ~ 1,000,000원 사이 숫자로 입력해 주세요.";
+  else if (s <= 0) warn = "1끼 예상 절약 금액은 1원 이상이어야 해요.";
+  else if (!settingsManualSaving && d <= h) warn = "평균 배달·외식 금액이 예상 집밥 비용보다 커야 해요.";
+  settingsWarnEl.textContent = warn;
+  settingsPreviewEl.textContent = s !== null ? `${s.toLocaleString("ko-KR")}원` : "—";
+  return !warn;
+}
+
+function openSavingsSettings() {
+  const s = readSavingsSettings();
+  settingsManualSaving = s.manual;
+  settingsDeliveryInput.value = String(s.delivery);
+  settingsHomeInput.value = String(s.home);
+  settingsSavingInput.value = String(s.saving);
+  updateSettingsPreview();
+  savingsSettingsBackdrop.classList.add("open");
+}
+function closeSavingsSettings() { savingsSettingsBackdrop.classList.remove("open"); }
+
+settingsDeliveryInput.addEventListener("input", () => {
+  settingsManualSaving = false;
+  const d = parseWonInput(settingsDeliveryInput);
+  const h = parseWonInput(settingsHomeInput);
+  if (d !== null && h !== null) settingsSavingInput.value = String(Math.max(0, d - h));
+  updateSettingsPreview();
+});
+settingsHomeInput.addEventListener("input", () => {
+  settingsManualSaving = false;
+  const d = parseWonInput(settingsDeliveryInput);
+  const h = parseWonInput(settingsHomeInput);
+  if (d !== null && h !== null) settingsSavingInput.value = String(Math.max(0, d - h));
+  updateSettingsPreview();
+});
+settingsSavingInput.addEventListener("input", () => {
+  settingsManualSaving = true;
+  updateSettingsPreview();
+});
+
+document.getElementById("savingsSettingsBtn").addEventListener("click", openSavingsSettings);
+document.getElementById("savingsSettingsCloseBtn").addEventListener("click", closeSavingsSettings);
+document.getElementById("settingsCancelBtn").addEventListener("click", closeSavingsSettings);
+savingsSettingsBackdrop.addEventListener("click", e => { if (e.target.id === "savingsSettingsBackdrop") closeSavingsSettings(); });
+document.getElementById("settingsSaveBtn").addEventListener("click", () => {
+  if (!updateSettingsPreview()) return;
+  const delivery = parseWonInput(settingsDeliveryInput);
+  const home = parseWonInput(settingsHomeInput);
+  const saving = parseWonInput(settingsSavingInput);
+  writeSavingsSettings({ delivery, home, saving });
+  closeSavingsSettings();
+  renderAll();
+  const cookBtn = document.getElementById("sheetCookBtn");
+  if (cookBtn && cookBtn.dataset.recipeId && !cookBtn.classList.contains("done")) {
+    cookBtn.textContent = `오늘 이걸로 배달 참기 (+${saving.toLocaleString("ko-KR")}원)`;
+  }
+});
+
+/* ── GA4 핵심 이벤트 · UTM 훅 ───────────────────── */
+// 측정 ID가 비어 있으면 외부 요청 없이 조용히 비활성화된다. ID를 채우면 자동으로 gtag.js를 불러온다.
+const GA_MEASUREMENT_ID = "";
+const UTM_KEY = "fridge_utm_session_v1";
+const UTM_FIELDS = ["utm_source", "utm_medium", "utm_campaign"];
+const APP_BASE_URL = "https://hagojobstudio.github.io/Fridge-recipe/";
+
+function initGA() {
+  if (!GA_MEASUREMENT_ID) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", GA_MEASUREMENT_ID);
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_MEASUREMENT_ID);
+  document.head.appendChild(s);
+}
+
+function trackEvent(name, params) {
+  if (!GA_MEASUREMENT_ID) return;
+  if (typeof window.gtag !== "function") return;
+  window.gtag("event", name, params || {});
+}
+
+function readStoredUtm() {
+  const out = {};
+  try {
+    const raw = sessionStorage.getItem(UTM_KEY);
+    const obj = raw ? JSON.parse(raw) : null;
+    if (!obj || typeof obj !== "object") return out;
+    UTM_FIELDS.forEach(k => { if (typeof obj[k] === "string" && obj[k]) out[k] = obj[k]; });
+  } catch {}
+  return out;
+}
+
+function captureUtmFromUrl() {
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    const found = {};
+    UTM_FIELDS.forEach(k => {
+      const v = sp.get(k);
+      if (v) found[k] = v.slice(0, 100);
+    });
+    if (!Object.keys(found).length) return;
+    const merged = { ...readStoredUtm(), ...found };
+    sessionStorage.setItem(UTM_KEY, JSON.stringify(merged));
+  } catch {}
+}
+
+function buildReceiptShareUrl() {
+  const utm = readStoredUtm();
+  const params = new URLSearchParams();
+  if (utm.utm_source || utm.utm_medium || utm.utm_campaign) {
+    UTM_FIELDS.forEach(k => { if (utm[k]) params.set(k, utm[k]); });
+  } else {
+    params.set("utm_source", "receipt");
+  }
+  return `${APP_BASE_URL}?${params.toString()}`;
+}
+
+function getProductId(product) {
+  const url = product && product.url ? String(product.url) : "";
+  const parts = url.split(/[?#]/)[0].split("/").filter(Boolean);
+  return parts.length ? parts[parts.length - 1] : url;
+}
+
+function trackCoupangClick(location, product, ingredientId) {
+  trackEvent("coupang_click", {
+    link_location: location,
+    product_id: getProductId(product),
+    ingredient_id: ingredientId || ""
+  });
+}
 
 /* ── PWA 홈 화면 추가 안내 ───────────────────────── */
 const PWA_GUIDE_KEY = "baedal_pwa_guide_dismissed_v1";
 const PWA_GUIDE_SNOOZE_KEY = "baedal_pwa_guide_snooze_v1";
+const PWA_AUTO_SHOWN_KEY = "baedal_pwa_guide_auto_shown_v1";
+const ING_TOGGLE_COUNT_KEY = "baedal_ing_toggle_count_v1";
+const PWA_TRIGGER_TOGGLE_COUNT = 3;
 let deferredInstallPrompt = null;
 
 function isStandaloneMode() {
@@ -2500,11 +2882,32 @@ function pwaGuideDismissed() {
 function pwaGuideSnoozedToday() {
   try { return localStorage.getItem(PWA_GUIDE_SNOOZE_KEY) === localDateParts().date; } catch { return false; }
 }
+function pwaGuideAutoShown() {
+  try { return localStorage.getItem(PWA_AUTO_SHOWN_KEY) === "1"; } catch { return false; }
+}
+function markPwaGuideAutoShown() {
+  try { localStorage.setItem(PWA_AUTO_SHOWN_KEY, "1"); } catch {}
+}
 function openPwaGuide() {
   if (isStandaloneMode()) return;
+  markPwaGuideAutoShown();
   document.getElementById("pwaBackdrop").classList.add("open");
 }
 function closePwaGuide() { document.getElementById("pwaBackdrop").classList.remove("open"); }
+// 첫 방문 직후에는 띄우지 않고, 재료 토글 3회 이상 또는 첫 식사 기록 후 1회만 자동 노출한다.
+function maybeAutoShowPwaGuide(reason) {
+  if (isStandaloneMode()) return;
+  if (pwaGuideAutoShown() || pwaGuideDismissed() || pwaGuideSnoozedToday()) return;
+  markPwaGuideAutoShown();
+  setTimeout(openPwaGuide, reason === "meal_complete" ? 260 : 120);
+}
+function recordIngredientToggleForPwa() {
+  let count = 0;
+  try { count = parseInt(localStorage.getItem(ING_TOGGLE_COUNT_KEY) || "0", 10) || 0; } catch { count = 0; }
+  count += 1;
+  try { localStorage.setItem(ING_TOGGLE_COUNT_KEY, String(count)); } catch {}
+  if (count >= PWA_TRIGGER_TOGGLE_COUNT) maybeAutoShowPwaGuide("ingredient_toggle");
+}
 
 window.addEventListener("beforeinstallprompt", e => {
   e.preventDefault();
@@ -2543,15 +2946,14 @@ document.getElementById("pwaGuideOpenBtn").addEventListener("click", openPwaGuid
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
   if (document.getElementById("pwaBackdrop").classList.contains("open")) closePwaGuide();
+  else if (document.getElementById("savingsSettingsBackdrop").classList.contains("open")) closeSavingsSettings();
   else if (document.getElementById("receiptBackdrop").classList.contains("open")) closeReceipt();
   else if (document.getElementById("rouletteBackdrop").classList.contains("open")) closeRoulette();
   else closeSheet();
 });
 
-if (!isStandaloneMode() && !pwaGuideDismissed() && !pwaGuideSnoozedToday()) {
-  setTimeout(openPwaGuide, 450);
-}
-
+captureUtmFromUrl();
+initGA();
 setTab(activeTab);
 renderAll();
 updateScrollTopBtn();
