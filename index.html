@@ -1002,9 +1002,10 @@ function renderPicks() {
     a.href = info.url;
     a.target = "_blank";
     a.rel = "noopener noreferrer sponsored";
+    const meta = info.product === info.label ? "" : `${info.label} · `;
     a.innerHTML = `
       <span class="pick-name">${info.product}</span>
-      <span class="pick-meta">${info.label} · <span class="pick-cta">쿠팡에서 보기</span></span>
+      <span class="pick-meta">${meta}<span class="pick-cta">쿠팡에서 보기</span></span>
     `;
     grid.appendChild(a);
   });
@@ -1036,7 +1037,7 @@ function renderCart() {
       </span>
       <div>
         <div class="cart-name ${item.done ? "done" : ""}">${item.label}</div>
-        ${linkInfo ? `<div class="cart-product">${linkInfo.product}</div>` : ""}
+        ${linkInfo && linkInfo.product !== item.label ? `<div class="cart-product">${linkInfo.product}</div>` : ""}
         <div class="cart-note">체크하면 구매 완료로 표시돼요</div>
       </div>
     `;
@@ -1085,7 +1086,7 @@ function openSheet(recipeId) {
     const linkInfo = COUPANG_LINKS[id];
     const card = document.createElement("div");
     card.className = "missing-card";
-    card.innerHTML = `<div class="missing-info"><div class="missing-name">${label}</div><div class="missing-meta">${inCart ? "장보기에 담겨 있어요" : "없으면 장보기에 담아 두세요"}${linkInfo ? ` · <span style="color:var(--ok);font-weight:600;">${linkInfo.product}</span>` : ""}</div></div>`;
+    card.innerHTML = `<div class="missing-info"><div class="missing-name">${label}</div><div class="missing-meta">${inCart ? "장보기에 담겨 있어요" : "없으면 장보기에 담아 두세요"}${linkInfo && linkInfo.product !== label ? ` · <span style="color:var(--ok);font-weight:600;">${linkInfo.product}</span>` : ""}</div></div>`;
     const actions = document.createElement("div");
     actions.style.cssText = "display:flex;flex-direction:column;align-items:stretch;gap:4px;flex-shrink:0;";
     const action = document.createElement("button");
