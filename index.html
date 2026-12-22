@@ -688,6 +688,103 @@ button:focus-visible, input:focus-visible {
   pointer-events: auto;
   transform: translateY(0);
 }
+
+/* 오늘 아낀 식비 카운터 */
+.savings {
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-card);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.savings-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.savings-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--quiet);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.savings-figure {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 2px;
+}
+.savings-figure strong {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ok);
+  line-height: 1.1;
+}
+.savings-figure span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+.savings-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.savings-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--quiet);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.savings-btn:disabled { opacity: .45; cursor: default; }
+.savings-btn:disabled:active { transform: none; }
+.savings-msg {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--hero-ink);
+  background: var(--hero-bg);
+  border-radius: var(--r-part);
+  padding: 8px 12px;
+  line-height: 1.35;
+}
+.savings-note { font-size: 11.5px; color: var(--faint); line-height: 1.4; }
+
+.recipe-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.mini-badge {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 3px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.mini-badge.air { background: var(--lav-bg); color: var(--lav-ink); }
+.mini-badge.fast { background: var(--warn-bg); color: var(--warn); }
+
+.cook-btn {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 14px;
+  border-radius: 16px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 15.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.cook-btn.done { background: var(--ok-bg); color: var(--ok); }
+.cook-note { margin: 0; font-size: 11.5px; color: var(--faint); text-align: center; line-height: 1.4; }
 </style>
 </head>
 <body>
@@ -733,6 +830,27 @@ button:focus-visible, input:focus-visible {
     </div>
   </section>
 
+  <section class="savings" aria-label="이번 달 아낀 식비">
+    <div class="savings-top">
+      <div>
+        <div class="savings-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 9l1.75 6 1.75-4.5L13.75 15 15.5 9"/></svg>
+          이번 달 아낀 식비
+        </div>
+        <div class="savings-figure">
+          <strong id="savingsAmount">0원</strong>
+          <span id="savingsCount">0끼</span>
+        </div>
+      </div>
+      <div class="savings-actions">
+        <button type="button" class="savings-btn" id="savingsUndoBtn" disabled>되돌리기</button>
+        <button type="button" class="savings-btn" id="savingsResetBtn" disabled>초기화</button>
+      </div>
+    </div>
+    <div class="savings-msg" id="savingsMsg" aria-live="polite">오늘 첫 끼 해 먹고 기록해 보세요</div>
+    <div class="savings-note">배달·외식 1끼 10,000원 절약 기준 (개인 기기 저장)</div>
+  </section>
+
   <nav class="tabs" role="tablist" aria-label="화면 전환">
     <button class="tab-btn" role="tab" id="tabBtnRecipes" aria-selected="true" data-tab="recipes">메뉴 추천</button>
     <button class="tab-btn" role="tab" id="tabBtnCart" aria-selected="false" data-tab="cart">
@@ -758,9 +876,10 @@ button:focus-visible, input:focus-visible {
 
     <div class="chip-scroll" style="margin-bottom:12px;" role="group" aria-label="레시피 필터">
       <button class="chip active" data-filter="all">전체 메뉴</button>
-      <button class="chip" data-filter="ready">지금 바로 (0개)</button>
+      <button class="chip" data-filter="ready" id="filterReadyChip">지금 바로 (0개)</button>
       <button class="chip" data-filter="near">1~2개만 추가</button>
-      <button class="chip" data-filter="fast">15분 컷</button>
+      <button class="chip" data-filter="10min">10분 컷</button>
+      <button class="chip" data-filter="airfryer">에어프라이어</button>
     </div>
 
     <section class="recipe-list" id="recipeList" aria-label="추천 레시피 목록"></section>
@@ -801,10 +920,16 @@ button:focus-visible, input:focus-visible {
       <div>
         <h2 class="sheet-title" id="sheetTitle">레시피</h2>
         <div class="card-cap" id="sheetMeta" style="margin-top:4px;"></div>
+        <div class="recipe-badges" id="sheetBadges"></div>
       </div>
       <button class="close-btn" id="sheetCloseBtn" aria-label="닫기">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <button type="button" class="cook-btn" id="sheetCookBtn">오늘 이걸로 해 먹었어요 (+10,000원)</button>
+      <p class="cook-note">배달·외식 대신 해 먹은 끼니를 이번 달 아낀 식비에 더해요.</p>
     </div>
 
     <div id="sheetMissingWrap" style="display:flex;flex-direction:column;gap:8px;">
@@ -883,7 +1008,18 @@ const RECIPES = [
   { id: "fishcake-stir", name: "어묵볶음", time: 10, level: "초간단", desc: "일주일 반찬 걱정 줄여 주는 단짠 어묵볶음.", ings: ["fishcake", "onion", "carrot", "soy", "garlic", "sesame"], steps: ["어묵을 먹기 좋게 썰고 끓는 물에 한 번 데쳐 기름을 뺀다.", "간장·설탕·다진마늘 소스를 넣고 양파·당근과 함께 볶는다.", "불을 끄고 참기름을 살짝 섞어 낸다."] },
   { id: "green-onion-noodle", name: "파기름 간장 비빔면", time: 12, level: "초간단", desc: "향긋한 파기름과 간장, 계란으로 뚝딱 만드는 야식.", ings: ["noodle", "green_onion", "soy", "sesame", "egg"], steps: ["면을 삶아 찬물에 살짝 헹구거나 그대로 물기를 뺀다.", "팬에 대파를 볶아 향을 낸 뒤 간장과 참기름을 섞어 소스를 만든다.", "면을 소스에 비비고 반숙 계란후라이를 올린다."] },
   { id: "beansprout-soup", name: "콩나물국", time: 15, level: "초간단", desc: "속 편하고 시원하게 끓여내는 깔끔한 아침 국물.", ings: ["beansprout", "green_onion", "garlic", "rice"], steps: ["깨끗이 씻은 콩나물에 물을 붓고 다진마늘을 넣어 끓인다.", "끓어오르면 중불로 5분간 더 끓여 비린내를 날린다.", "국간장이나 소금으로 간하고 대파를 넣어 밥과 곁들인다."] },
-  { id: "cheese-kimchi-egg", name: "치즈 김치 계란밥", time: 10, level: "초간단", desc: "남은 김치와 밥, 치즈만 있으면 프라이팬 하나로 완성.", ings: ["kimchi", "rice", "cheese", "butter", "egg"], steps: ["팬에 버터를 녹이고 김치와 밥을 볶는다.", "한쪽으로 밀고 계란을 익힌 뒤 치즈를 올려 뚜껑을 덮는다.", "치즈가 녹으면 따뜻할 때 바로 퍼 담는다."] }
+  { id: "cheese-kimchi-egg", name: "치즈 김치 계란밥", time: 10, level: "초간단", desc: "남은 김치와 밥, 치즈만 있으면 프라이팬 하나로 완성.", ings: ["kimchi", "rice", "cheese", "butter", "egg"], steps: ["팬에 버터를 녹이고 김치와 밥을 볶는다.", "한쪽으로 밀고 계란을 익힌 뒤 치즈를 올려 뚜껑을 덮는다.", "치즈가 녹으면 따뜻할 때 바로 퍼 담는다."] },
+  { id: "airfryer-garlic-potato", name: "에어프라이어 마늘감자구이", time: 20, level: "초간단", desc: "감자와 다진마늘, 버터만 넣고 에어프라이어에 돌리면 끝나는 겉바속촉 구이.", tags: ["airfryer"], ings: ["potato", "garlic", "butter"], steps: ["감자를 한입 크기로 깍둑썰기 해 찬물에 5분 담가 전분을 뺀 뒤 물기를 닦는다.", "볼에 감자, 다진마늘 1큰술, 녹인 버터 1큰술, 소금·후추를 넣고 골고루 버무린다.", "에어프라이어 바스켓에 겹치지 않게 펼쳐 180°C에서 15~20분, 중간에 한 번 흔들어 익힌다.", "노릇하게 익으면 후추를 살짝 뿌려 뜨거울 때 낸다."] },
+  { id: "airfryer-spam-potato", name: "에어프라이어 스팸 감자큐브", time: 18, level: "초간단", desc: "짭짤한 스팸과 고소한 감자를 한 번에 구워내는 술안주·반찬.", tags: ["airfryer"], ings: ["spam", "potato", "butter"], steps: ["감자와 스팸을 같은 크기의 깍둑썰기로 썬다.", "감자는 전자레인지에 3~4분 돌려 속을 살짝 익혀 둔다.", "녹인 버터에 감자와 스팸을 버무려 에어프라이어에 겹치지 않게 펼친다.", "180°C에서 12~15분, 중간에 한 번 흔들어 뒤집고 케첩을 곁들여 낸다."] },
+  { id: "airfryer-mushroom-cheese", name: "에어프라이어 버섯 치즈구이", time: 12, level: "초간단", desc: "버섯에 버터와 치즈를 올려 에어프라이어로 녹여내는 고소한 구이.", tags: ["airfryer"], ings: ["mushroom", "cheese", "butter"], steps: ["버섯은 밑동을 다듬어 먹기 좋게 찢거나 슬라이스한다.", "에어프라이어 용기에 버섯을 깔고 버터를 조각내어 올린다.", "치즈를 넉넉히 덮고 180°C에서 8~10분, 치즈가 노릇하게 녹으면 꺼낸다.", "후추를 살짝 뿌려 뜨거울 때 먹는다."] },
+  { id: "airfryer-kimchi-tofu-gratin", name: "에어프라이어 김치 치즈 두부그라탕", time: 15, level: "쉬움", desc: "김치와 두부 위에 치즈를 올려 에어프라이어로 구워내는 든든한 그라탕.", tags: ["airfryer"], ings: ["kimchi", "tofu", "cheese"], steps: ["두부는 물기를 빼고 한입 크기로 썰어 에어프라이어 용기에 담는다.", "잘게 썬 김치를 고루 올리고 그 위에 치즈를 넉넉히 덮는다.", "180°C에서 10~12분, 치즈가 녹아 노릇해지면 꺼낸다.", "후추를 살짝 뿌려 뜨거울 때 숟가락으로 떠 먹는다."] },
+  { id: "airfryer-soy-pork-green-onion", name: "에어프라이어 간장 대파 돼지고기구이", time: 18, level: "쉬움", desc: "밑간한 돼지고기를 대파·마늘과 함께 에어프라이어에 구워내는 밥도둑.", tags: ["airfryer"], ings: ["pork", "green_onion", "soy", "garlic"], steps: ["돼지고기는 한입 크기로 썰어 간장 1큰술, 다진마늘, 후추로 10분 재운다.", "대파를 큼직하게 어슷썰어 에어프라이어 용기에 고기와 함께 펼친다.", "180°C에서 12~15분, 중간에 한 번 뒤집어 속까지 고루 익힌다.", "후추를 살짝 뿌려 밥 위에 올려 낸다."] },
+  { id: "airfryer-fishcake-chip", name: "에어프라이어 어묵칩", time: 12, level: "초간단", desc: "어묵을 얇게 썰어 바삭하게 구워내는 간식이자 반찬.", tags: ["airfryer"], ings: ["fishcake", "soy", "sesame"], steps: ["어묵은 최대한 얇게 썰고 키친타월로 겉면 물기를 뺀다.", "에어프라이어 바스켓에 겹치지 않게 깔고 180°C에서 8~10분 돌린다.", "간장 1큰술에 참기름과 깨를 섞은 소스를 곁들여 찍어 먹는다.", "완전히 식으면 더 바삭하니 식힌 뒤 밀폐 용기에 보관한다."] },
+  { id: "10min-mayo-egg-rice", name: "10분 마요 계란밥", time: 10, level: "초간단", desc: "고소한 마요네즈와 간장 계란밥이 만나 짭짤달달한 한 그릇.", tags: ["10min"], ings: ["egg", "rice", "mayo", "soy", "green_onion"], steps: ["팬에 기름을 두르고 계란 2개를 반숙 스크램블로 익힌다.", "따뜻한 밥에 간장 1큰술, 마요네즈 1큰술을 넣고 쓱쓱 비빈다.", "계란과 송송 썬 대파를 올리고 고루 비벼 먹는다."] },
+  { id: "10min-sundubu-egg-deopbap", name: "10분 순두부 계란덮밥", time: 10, level: "초간단", desc: "부드러운 순두부와 계란을 간장 양념에 익혀 밥 위에 부어내는 덮밥.", tags: ["10min"], ings: ["soft_tofu", "egg", "rice", "soy", "sesame"], steps: ["팬에 간장 1큰술과 물 3큰술을 넣고 끓이다 순두부를 숟가락으로 떠 넣는다.", "부서지지 않게 양념이 배면 계란을 풀어 두르고 반숙으로 익힌다.", "따뜻한 밥 위에 부어 참기름을 한 방울 둘러 낸다."] },
+  { id: "10min-gochujang-tuna-bibimbap", name: "10분 고추장 참치비빔밥", time: 10, level: "초간단", desc: "참치캔과 고추장, 계란만 있으면 뚝딱되는 매콤 고소 비빔밥.", tags: ["10min"], ings: ["tuna", "rice", "gochujang", "sesame", "egg"], steps: ["기름을 뺀 참치에 고추장 1큰술, 참기름 1큰술을 섞어 양념을 만든다.", "팬에 계란을 반숙 프라이로 익힌다.", "밥 위에 참치 양념과 계란을 올리고 고루 비벼 먹는다."] },
+  { id: "10min-spam-kimchi-noodle", name: "10분 스팸 김치볶음면", time: 10, level: "초간단", desc: "라면에 스팸과 김치를 볶아 넣어 든든하게 차려내는 한 그릇.", tags: ["10min"], ings: ["spam", "kimchi", "noodle", "green_onion"], steps: ["라면은 약간 덜 익게 삶아 건지고, 스팸은 한입 크기로 썰어 팬에 굽는다.", "팬에 김치를 2분간 볶다가 스팸과 삶은 면을 넣고 섞는다.", "라면 스프 약간과 면수를 조금 넣어 볶고 대파를 넣어 마무리한다."] },
+  { id: "10min-butter-soy-mushroom-rice", name: "10분 버터 간장 버섯볶음밥", time: 10, level: "초간단", desc: "버터에 볶은 버섯과 밥을 간장으로 마무리하는 고소한 볶음밥.", tags: ["10min"], ings: ["mushroom", "butter", "soy", "rice", "egg"], steps: ["버섯은 얇게 썰어 버터를 녹인 팬에 노릇하게 볶는다.", "밥을 넣고 섞어 볶다가 간장 1큰술로 간한다.", "한쪽에 계란을 풀어 스크램블한 뒤 밥과 섞어 담는다."] }
 ];
 
 // 재료 id → { label, products: [{ name, url, image }, ...] }
@@ -1255,7 +1391,17 @@ function toggleCartDone(id) {
 function removeFromCart(id) { localStorage.removeItem(KEY_PREFIX_CART + id); }
 
 let activeTab = sessionStorage.getItem("fp_tab") === "cart" ? "cart" : "recipes";
+const FILTERS = ["all", "ready", "near", "10min", "airfryer"];
 let activeFilter = sessionStorage.getItem("fp_filter") || "all";
+if (!FILTERS.includes(activeFilter)) activeFilter = "all";
+
+function matchesFilter(r, filter) {
+  if (filter === "ready") return r.missing.length === 0;
+  if (filter === "near") return r.missing.length >= 1 && r.missing.length <= 2;
+  if (filter === "10min") return r.time <= 10;
+  if (filter === "airfryer") return Array.isArray(r.tags) && r.tags.includes("airfryer");
+  return true;
+}
 
 function setTab(tab) {
   activeTab = tab;
@@ -1297,6 +1443,8 @@ function renderSummary(computed) {
   document.getElementById("statNear").textContent = `${near}개`;
   document.getElementById("statCart").textContent = `${cartActive}개`;
   document.getElementById("cartBadge").textContent = String(cartActive);
+  const readyChip = document.getElementById("filterReadyChip");
+  if (readyChip) readyChip.textContent = `지금 바로 (${exact}개)`;
 }
 
 function renderIngredients() {
@@ -1338,12 +1486,7 @@ function renderRecipes(computed) {
   const ingMap = getAllIngredientsMap();
   list.innerHTML = "";
 
-  const filtered = computed.filter(r => {
-    if (activeFilter === "ready") return r.missing.length === 0;
-    if (activeFilter === "near") return r.missing.length >= 1 && r.missing.length <= 2;
-    if (activeFilter === "fast") return r.time <= 15;
-    return true;
-  });
+  const filtered = computed.filter(r => matchesFilter(r, activeFilter));
 
   if (!filtered.length) {
     const empty = document.createElement("div");
@@ -1362,6 +1505,9 @@ function renderRecipes(computed) {
     const tagText = missCount === 0 ? "바로 가능" : `${missCount}개 부족`;
     const missingLabels = r.missing.map(id => ingMap.get(id)?.label || id).join(", ");
     const haveLabels = r.have.map(id => ingMap.get(id)?.label || id).join(", ");
+    const badges = [];
+    if (Array.isArray(r.tags) && r.tags.includes("airfryer")) badges.push('<span class="mini-badge air">에어프라이어</span>');
+    if (r.time <= 10) badges.push('<span class="mini-badge fast">10분 컷</span>');
 
     btn.innerHTML = `
       <div class="recipe-top">
@@ -1371,6 +1517,7 @@ function renderRecipes(computed) {
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
             ${r.time}분 · ${r.level}
           </div>
+          ${badges.length ? `<div class="recipe-badges">${badges.join("")}</div>` : ""}
         </div>
         <span class="tag ${tagClass}">${tagText}</span>
       </div>
@@ -1496,6 +1643,80 @@ function renderCart() {
   });
 }
 
+const SAVINGS_KEY = "fridge_savings_v1";
+const SAVINGS_PER_MEAL = 10000;
+const COOK_FEEDBACK_MS = 1600;
+
+function localDateParts(d = new Date()) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return { date: `${y}-${m}-${day}`, month: `${y}-${m}` };
+}
+
+function readSavings() {
+  try {
+    const raw = localStorage.getItem(SAVINGS_KEY);
+    if (!raw) return [];
+    const arr = JSON.parse(raw);
+    if (!Array.isArray(arr)) return [];
+    return arr.filter(x => x && typeof x.amount === "number" && typeof x.month === "string");
+  } catch {
+    return [];
+  }
+}
+
+function writeSavings(list) {
+  try { localStorage.setItem(SAVINGS_KEY, JSON.stringify(list)); } catch {}
+}
+
+function addSavingsEntry(recipeId) {
+  const { date, month } = localDateParts();
+  const list = readSavings();
+  list.push({ date, month, recipeId, amount: SAVINGS_PER_MEAL });
+  writeSavings(list);
+  renderSavings();
+}
+
+function undoLastSavings() {
+  const { month } = localDateParts();
+  const list = readSavings();
+  let idx = -1;
+  for (let i = list.length - 1; i >= 0; i--) {
+    if (list[i].month === month) { idx = i; break; }
+  }
+  if (idx < 0) return;
+  list.splice(idx, 1);
+  writeSavings(list);
+  renderSavings();
+}
+
+function resetSavings() {
+  if (!readSavings().length) return;
+  writeSavings([]);
+  renderSavings();
+}
+
+function savingsMessage(amount) {
+  if (amount >= 100000) return "이번 달 식비 완전 방어! 정말 대단해요";
+  if (amount >= 50000) return "이번 달 장보기 본전 뽑았어요!";
+  if (amount >= 20000) return "치킨 한 마리 값 세이브!";
+  if (amount >= 10000) return "배달 한 번 참았어요!";
+  return "오늘 첫 끼 해 먹고 기록해 보세요";
+}
+
+function renderSavings() {
+  const { month } = localDateParts();
+  const list = readSavings();
+  const monthList = list.filter(x => x.month === month);
+  const total = monthList.reduce((sum, x) => sum + x.amount, 0);
+  document.getElementById("savingsAmount").textContent = `${total.toLocaleString("ko-KR")}원`;
+  document.getElementById("savingsCount").textContent = `${monthList.length}끼`;
+  document.getElementById("savingsMsg").textContent = savingsMessage(total);
+  document.getElementById("savingsUndoBtn").disabled = monthList.length === 0;
+  document.getElementById("savingsResetBtn").disabled = list.length === 0;
+}
+
 function openSheet(recipeId) {
   const r = computeRecipes().find(x => x.id === recipeId);
   if (!r) return;
@@ -1503,6 +1724,16 @@ function openSheet(recipeId) {
 
   document.getElementById("sheetTitle").textContent = r.name;
   document.getElementById("sheetMeta").textContent = `${r.time}분 · ${r.level} · 보유 ${r.have.length}/${r.ings.length}`;
+
+  const sheetBadges = document.getElementById("sheetBadges");
+  sheetBadges.innerHTML = "";
+  if (Array.isArray(r.tags) && r.tags.includes("airfryer")) sheetBadges.insertAdjacentHTML("beforeend", '<span class="mini-badge air">에어프라이어</span>');
+  if (r.time <= 10) sheetBadges.insertAdjacentHTML("beforeend", '<span class="mini-badge fast">10분 컷</span>');
+
+  const cookBtn = document.getElementById("sheetCookBtn");
+  cookBtn.dataset.recipeId = r.id;
+  cookBtn.classList.remove("done");
+  cookBtn.textContent = `오늘 이걸로 해 먹었어요 (+${SAVINGS_PER_MEAL.toLocaleString("ko-KR")}원)`;
 
   const missWrap = document.getElementById("sheetMissingWrap");
   const missList = document.getElementById("sheetMissingList");
@@ -1579,6 +1810,7 @@ function closeSheet() { document.getElementById("sheetBackdrop").classList.remov
 function renderAll() {
   const computed = computeRecipes();
   renderSummary(computed);
+  renderSavings();
   renderIngredients();
   renderRecipes(computed);
   renderCart();
@@ -1633,6 +1865,23 @@ document.getElementById("sheetCloseBtn").addEventListener("click", closeSheet);
 document.getElementById("sheetBackdrop").addEventListener("click", e => { if (e.target.id === "sheetBackdrop") closeSheet(); });
 document.getElementById("scrollTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 window.addEventListener("scroll", updateScrollTopBtn, { passive: true });
+
+let cookFeedbackTimer = null;
+document.getElementById("sheetCookBtn").addEventListener("click", function () {
+  const recipeId = this.dataset.recipeId;
+  if (!recipeId) return;
+  addSavingsEntry(recipeId);
+  this.classList.add("done");
+  this.textContent = `기록 완료! 이번 달 식비 +${SAVINGS_PER_MEAL.toLocaleString("ko-KR")}원`;
+  clearTimeout(cookFeedbackTimer);
+  const btn = this;
+  cookFeedbackTimer = setTimeout(() => {
+    btn.classList.remove("done");
+    btn.textContent = `오늘 이걸로 해 먹었어요 (+${SAVINGS_PER_MEAL.toLocaleString("ko-KR")}원)`;
+  }, COOK_FEEDBACK_MS);
+});
+document.getElementById("savingsUndoBtn").addEventListener("click", undoLastSavings);
+document.getElementById("savingsResetBtn").addEventListener("click", resetSavings);
 
 setTab(activeTab);
 renderAll();
