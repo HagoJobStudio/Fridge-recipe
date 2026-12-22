@@ -425,7 +425,48 @@ button:focus-visible, input:focus-visible {
   flex-shrink: 0;
   margin-left: auto;
 }
-.coupang-link {
+.cart-item { padding: 6px 0 10px; border-bottom: 1px solid var(--line-soft); }
+.cart-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.cart-products { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+
+.product-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 6px;
+  align-items: center;
+  background: var(--fill);
+  border-radius: var(--r-part);
+  padding: 8px 10px;
+  min-width: 0;
+}
+.product-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  flex-shrink: 0;
+  display: block;
+}
+.product-row .product-thumb { grid-column: 1; grid-row: 1 / span 2; }
+.product-name {
+  grid-column: 2;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.product-link {
+  grid-column: 2;
+  justify-self: start;
   min-height: 36px;
   padding: 0 12px;
   border-radius: 999px;
@@ -441,12 +482,11 @@ button:focus-visible, input:focus-visible {
   gap: 4px;
   transition: transform 120ms ease-out, opacity 120ms ease-out;
 }
-.coupang-link:active { transform: scale(.97); }
-.coupang-link:focus-visible, .pick-item:focus-visible, .mini-coupang-link:focus-visible {
+.product-link:active { transform: scale(.97); }
+.product-link:focus-visible, .pick-item:focus-visible {
   outline: 2px solid var(--quiet);
   outline-offset: 2px;
 }
-.cart-product { font-size: 12px; font-weight: 600; color: var(--ok); margin-top: 2px; }
 
 .disclosure {
   font-size: 12px;
@@ -457,30 +497,60 @@ button:focus-visible, input:focus-visible {
 
 .pick-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 8px;
 }
-@media (min-width: 560px) {
-  .pick-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 600px) {
+  .pick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .pick-item {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  min-height: 58px;
-  padding: 11px 14px;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 10px 12px;
   border-radius: var(--r-part);
   border: 1px solid var(--line-soft);
   background: var(--fill);
   color: var(--text);
   text-decoration: none;
+  min-width: 0;
   transition: transform 120ms ease-out, opacity 120ms ease-out;
 }
 .pick-item:active { transform: scale(.97); }
-.pick-name { font-size: 14px; font-weight: 700; line-height: 1.3; }
-.pick-meta { font-size: 12px; color: var(--quiet); line-height: 1.3; }
-.pick-cta { color: var(--ok); font-weight: 600; }
+.pick-item .product-thumb { width: 46px; height: 46px; }
+.pick-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.pick-badge {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: var(--ok-bg);
+  color: var(--ok);
+  white-space: nowrap;
+}
+.pick-name {
+  width: 100%;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.pick-cta { font-size: 12px; color: var(--ok); font-weight: 700; }
 
 .site-foot {
   text-align: center;
@@ -540,11 +610,18 @@ button:focus-visible, input:focus-visible {
   border-radius: var(--r-part);
   padding: 12px;
   display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.missing-top {
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
 }
 .missing-info { min-width: 0; }
+.missing-products { display: flex; flex-direction: column; gap: 6px; }
+.missing-products .product-row { background: var(--card); }
 .missing-name { font-size: 15px; font-weight: 600; }
 .missing-meta { font-size: 12px; color: var(--quiet); margin-top: 2px; }
 .step-list { display: flex; flex-direction: column; gap: 10px; }
@@ -793,14 +870,109 @@ const RECIPES = [
   { id: "cheese-kimchi-egg", name: "치즈 김치 계란밥", time: 10, level: "초간단", desc: "남은 김치와 밥, 치즈만 있으면 프라이팬 하나로 완성.", ings: ["kimchi", "rice", "cheese", "butter", "egg"], steps: ["팬에 버터를 녹이고 김치와 밥을 볶는다.", "한쪽으로 밀고 계란을 익힌 뒤 치즈를 올려 뚜껑을 덮는다.", "치즈가 녹으면 따뜻할 때 바로 퍼 담는다."] }
 ];
 
+// 재료 id → { label, products: [{ name, url, image }, ...] }
+// 같은 재료에 상품을 추가하려면 products 배열에 객체만 넣으면 자동으로 렌더링된다.
 const COUPANG_LINKS = {
-  tuna:   { label: "참치캔",  product: "참치캔",             url: "https://link.coupang.com/a/jG0GIltlPp" },
-  spam:   { label: "스팸",    product: "스팸",               url: "https://link.coupang.com/a/jG0Q9DoD7c" },
-  noodle: { label: "라면·면", product: "신라면",             url: "https://link.coupang.com/a/jG0U0vafkW" },
-  mayo:   { label: "마요네즈", product: "골드마요네즈 300g",  url: "https://link.coupang.com/a/jG0XXNDD5w" },
-  butter: { label: "버터",    product: "가염버터",           url: "https://link.coupang.com/a/jG02s422PQ" },
-  cheese: { label: "치즈",    product: "체다치즈",           url: "https://link.coupang.com/a/jG045oRiI8" }
+  tuna: {
+    label: "참치캔",
+    products: [
+      {
+        name: "동원참치 라이트 스탠다드, 85g, 6개",
+        url: "https://link.coupang.com/a/jG0GIltlPp",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/11022559515078-47af40d4-6483-4fe7-82fe-52398d86e0ca.jpg"
+      }
+    ]
+  },
+  spam: {
+    label: "스팸",
+    products: [
+      {
+        name: "스팸 클래식, 200g, 6개",
+        url: "https://link.coupang.com/a/jG0Q9DoD7c",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/4826150409349-82985b5c-2b0c-4f66-90c6-2adbbc0b7422.jpg"
+      }
+    ]
+  },
+  noodle: {
+    label: "라면·면",
+    products: [
+      {
+        name: "신라면 120g, 5개",
+        url: "https://link.coupang.com/a/jG0U0vafkW",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/149204461106639-a3213849-725f-414d-ac77-c07255d08ed9.jpg"
+      }
+    ]
+  },
+  mayo: {
+    label: "마요네즈",
+    products: [
+      {
+        name: "오뚜기 골드 마요네스, 300g, 1개",
+        url: "https://link.coupang.com/a/jG0XXNDD5w",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/109069745614363-4125bff6-dda3-433f-bdea-6bc494d3de76.jpg"
+      }
+    ]
+  },
+  butter: {
+    label: "버터",
+    products: [
+      {
+        name: "서울우유 가염 버터, 240g, 1개",
+        url: "https://link.coupang.com/a/jG02s422PQ",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/811418373860392-972bb473-d207-418a-9c55-c4085f72b4e9.jpg"
+      }
+    ]
+  },
+  cheese: {
+    label: "치즈",
+    products: [
+      {
+        name: "서울우유치즈 체다 슬라이스 치즈, 18g, 15개입, 2개",
+        url: "https://link.coupang.com/a/jG045oRiI8",
+        image: "https://thumbnail.coupangcdn.com/thumbnails/remote/200x200ex/image/retail/images/259415041500391-da0fd4b8-7afc-4010-99ef-de388f557b3c.jpg"
+      }
+    ]
+  }
 };
+
+function getProducts(id) {
+  const info = COUPANG_LINKS[id];
+  return info && Array.isArray(info.products) ? info.products : [];
+}
+
+function createProductImg(product) {
+  const img = document.createElement("img");
+  img.className = "product-thumb";
+  img.setAttribute("loading", "lazy");
+  img.setAttribute("decoding", "async");
+  img.setAttribute("referrerpolicy", "no-referrer");
+  img.setAttribute("alt", product.name);
+  img.setAttribute("onerror", "this.style.display='none'");
+  img.src = product.image;
+  return img;
+}
+
+// 공통 상품 행: 44px 썸네일 + 실제 상품명(2줄 말줄임) + 쿠팡에서 보기 링크
+function createProductRow(product) {
+  const row = document.createElement("div");
+  row.className = "product-row";
+  row.appendChild(createProductImg(product));
+
+  const name = document.createElement("div");
+  name.className = "product-name";
+  name.textContent = product.name;
+  row.appendChild(name);
+
+  const a = document.createElement("a");
+  a.className = "product-link";
+  a.href = product.url;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer sponsored";
+  a.textContent = "쿠팡에서 보기";
+  row.appendChild(a);
+
+  return row;
+}
 
 const KEY_PREFIX_ING = "ing:";
 const KEY_PREFIX_CART = "cart:";
@@ -997,17 +1169,29 @@ function renderPicks() {
   if (!grid) return;
   grid.innerHTML = "";
   Object.entries(COUPANG_LINKS).forEach(([, info]) => {
-    const a = document.createElement("a");
-    a.className = "pick-item";
-    a.href = info.url;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer sponsored";
-    const meta = info.product === info.label ? "" : `${info.label} · `;
-    a.innerHTML = `
-      <span class="pick-name">${info.product}</span>
-      <span class="pick-meta">${meta}<span class="pick-cta">쿠팡에서 보기</span></span>
-    `;
-    grid.appendChild(a);
+    (info.products || []).forEach(product => {
+      const a = document.createElement("a");
+      a.className = "pick-item";
+      a.href = product.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer sponsored";
+      a.appendChild(createProductImg(product));
+
+      const body = document.createElement("div");
+      body.className = "pick-body";
+      const badge = document.createElement("span");
+      badge.className = "pick-badge";
+      badge.textContent = info.label;
+      const name = document.createElement("span");
+      name.className = "pick-name";
+      name.textContent = product.name;
+      const cta = document.createElement("span");
+      cta.className = "pick-cta";
+      cta.textContent = "쿠팡에서 보기";
+      body.append(badge, name, cta);
+      a.appendChild(body);
+      grid.appendChild(a);
+    });
   });
 }
 
@@ -1025,35 +1209,32 @@ function renderCart() {
   }
 
   items.forEach(item => {
+    const itemWrap = document.createElement("div");
+    itemWrap.className = "cart-item";
+
     const row = document.createElement("div");
     row.className = "cart-row";
-    const linkInfo = COUPANG_LINKS[item.id];
 
     const left = document.createElement("button");
     left.className = "cart-left";
-    left.innerHTML = `
-      <span class="check-box ${item.done ? "checked" : ""}">
-        ${item.done ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ""}
-      </span>
-      <div>
-        <div class="cart-name ${item.done ? "done" : ""}">${item.label}</div>
-        ${linkInfo && linkInfo.product !== item.label ? `<div class="cart-product">${linkInfo.product}</div>` : ""}
-        <div class="cart-note">체크하면 구매 완료로 표시돼요</div>
-      </div>
-    `;
+    const box = document.createElement("span");
+    box.className = "check-box" + (item.done ? " checked" : "");
+    if (item.done) {
+      box.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+    }
+    const txt = document.createElement("div");
+    const nm = document.createElement("div");
+    nm.className = "cart-name" + (item.done ? " done" : "");
+    nm.textContent = item.label;
+    const note = document.createElement("div");
+    note.className = "cart-note";
+    note.textContent = "체크하면 구매 완료로 표시돼요";
+    txt.append(nm, note);
+    left.append(box, txt);
     left.addEventListener("click", () => { toggleCartDone(item.id); renderAll(); });
 
     const actions = document.createElement("div");
     actions.className = "cart-actions";
-    if (linkInfo) {
-      const a = document.createElement("a");
-      a.className = "coupang-link";
-      a.href = linkInfo.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer sponsored";
-      a.textContent = "쿠팡에서 보기";
-      actions.appendChild(a);
-    }
 
     const del = document.createElement("button");
     del.className = "del-btn";
@@ -1064,7 +1245,17 @@ function renderCart() {
     actions.appendChild(del);
     row.appendChild(left);
     row.appendChild(actions);
-    wrap.appendChild(row);
+    itemWrap.appendChild(row);
+
+    const products = getProducts(item.id);
+    if (products.length) {
+      const sub = document.createElement("div");
+      sub.className = "cart-products";
+      products.forEach(p => sub.appendChild(createProductRow(p)));
+      itemWrap.appendChild(sub);
+    }
+
+    wrap.appendChild(itemWrap);
   });
 }
 
@@ -1083,12 +1274,23 @@ function openSheet(recipeId) {
   r.missing.forEach(id => {
     const label = ingMap.get(id)?.label || id;
     const inCart = isInCart(id);
-    const linkInfo = COUPANG_LINKS[id];
+    const products = getProducts(id);
+
     const card = document.createElement("div");
     card.className = "missing-card";
-    card.innerHTML = `<div class="missing-info"><div class="missing-name">${label}</div><div class="missing-meta">${inCart ? "장보기에 담겨 있어요" : "없으면 장보기에 담아 두세요"}${linkInfo && linkInfo.product !== label ? ` · <span style="color:var(--ok);font-weight:600;">${linkInfo.product}</span>` : ""}</div></div>`;
-    const actions = document.createElement("div");
-    actions.style.cssText = "display:flex;flex-direction:column;align-items:stretch;gap:4px;flex-shrink:0;";
+
+    const top = document.createElement("div");
+    top.className = "missing-top";
+    const info = document.createElement("div");
+    info.className = "missing-info";
+    const nm = document.createElement("div");
+    nm.className = "missing-name";
+    nm.textContent = label;
+    const meta = document.createElement("div");
+    meta.className = "missing-meta";
+    meta.textContent = inCart ? "장보기에 담겨 있어요" : "없으면 장보기에 담아 두세요";
+    info.append(nm, meta);
+
     const action = document.createElement("button");
     action.className = inCart ? "btn-soft" : "btn-primary";
     action.textContent = inCart ? "담김" : "장보기 담기";
@@ -1098,18 +1300,17 @@ function openSheet(recipeId) {
       renderAll();
       openSheet(recipeId);
     });
-    actions.appendChild(action);
-    if (linkInfo) {
-      const a = document.createElement("a");
-      a.className = "mini-coupang-link";
-      a.href = linkInfo.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer sponsored";
-      a.textContent = "쿠팡에서 보기";
-      a.style.cssText = "font-size:12px;font-weight:600;color:var(--ok);text-align:center;text-decoration:none;padding:4px 6px;white-space:nowrap;";
-      actions.appendChild(a);
+
+    top.append(info, action);
+    card.appendChild(top);
+
+    if (products.length) {
+      const sub = document.createElement("div");
+      sub.className = "missing-products";
+      products.forEach(p => sub.appendChild(createProductRow(p)));
+      card.appendChild(sub);
     }
-    card.appendChild(actions);
+
     missList.appendChild(card);
   });
 
