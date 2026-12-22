@@ -1,0 +1,11 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>seed legacy</title></head><body>
+<script>
+try {
+  const key = 'fridge_savings_v1';
+  const cur = JSON.parse(localStorage.getItem(key) || '[]');
+  cur.unshift({ date: '2026-12-01', month: '2026-12', recipeId: 'kimchi-fried-rice' });
+  localStorage.setItem(key, JSON.stringify(cur));
+} catch (e) {}
+location.replace('./?v=legacy1');
+</script>
+</body></html>
